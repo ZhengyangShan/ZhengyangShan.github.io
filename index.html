@@ -64,8 +64,8 @@
     background:#595c66 url("images/ocean.jpg") center center / cover no-repeat}
   /* keeps the sky open at the top, deepens where the text sits */
   .hero::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-    background:linear-gradient(180deg, rgba(6,10,16,.16) 0%, rgba(6,10,16,.28) 24%,
-      rgba(6,10,16,.56) 46%, rgba(6,10,16,.66) 70%, rgba(6,10,16,.62) 100%)}
+    background:linear-gradient(180deg, rgba(6,10,16,.10) 0%, rgba(6,10,16,.17) 22%,
+      rgba(6,10,16,.36) 46%, rgba(6,10,16,.48) 72%, rgba(6,10,16,.44) 100%)}
   /* water runs out into the page */
   .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:var(--ramp);
     z-index:-1; pointer-events:none;
@@ -73,6 +73,8 @@
       #6e6f78 54%, #a9a8ae 73%, #dedad7 88%, #f5f3f0 97%, #f7f6f3 100%)}
 
   /* the intro now sits on the photograph, so it inverts */
+  .hero-content{text-shadow:0 1px 3px rgba(0,0,0,.45), 0 3px 18px rgba(0,0,0,.40)}
+  .hero .chip, .hero .icon-btn{text-shadow:none; backdrop-filter:blur(6px)}
   .hero .name{color:#fff}
   .hero .role{color:rgba(255,255,255,.90)}
   .hero .org{color:rgba(255,255,255,.74)}
