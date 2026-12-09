@@ -40,8 +40,8 @@
   html,body{margin:0;padding:0; scroll-behavior:smooth}
   body{font-family:"Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--text); background:#ffffff; line-height:1.55}
   body{
-    background-image:linear-gradient(180deg, #e9e3dc 0%, #e9e3dc 60%, #f6f4f1 82%, #ffffff 100%);
-    background-repeat:no-repeat; background-size:100% 2400px}
+    background-image:linear-gradient(180deg, #211c1b 0%, #211c1b 40%, #19100e 100%);
+    background-repeat:no-repeat; background-size:100% 3600px; background-color:#19100e}
   a{color:var(--brand); text-underline-offset:3px}
   a:hover{color:var(--brand-dark)}
 
@@ -56,21 +56,15 @@
   @media (max-width:720px){ .header-inner{align-items:flex-start; flex-direction:column; padding:12px 20px}.nav{display:flex; flex-wrap:wrap; gap:10px}.nav a{margin-left:0} }
 
   /* Hero */
-  .hero{position:relative; overflow:hidden; padding:150px 0 420px}
+  .hero{position:relative; overflow:hidden; padding:150px 0 300px}
   .hero::before{content:""; position:absolute; inset:0; z-index:-3; pointer-events:none;
-    background:linear-gradient(180deg,
-      #e9e3dc 0%, #e9e3dc 9%, #3a302a 26%, #241e1b 52%, #241e1b 84%,
-      #5f554d 90%, #a9a199 95.5%, #e9e3dc 100%)}
+    background:linear-gradient(180deg, #f3ece2 0%, #f3ece2 8%, #8a6a44 18%, #211c1b 34%, #211c1b 100%)}
   .waves{position:absolute; inset:0; z-index:-2;
-    background:#14384d url("images/sunset-sea.jpg") center 50% / cover no-repeat;
+    background:#14384d url("images/sunset-sea.jpg") center bottom / cover no-repeat;
     -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.16) 3%, rgba(0,0,0,.44) 7%,
-      rgba(0,0,0,.78) 11%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 70%,
-      rgba(0,0,0,.86) 74%, rgba(0,0,0,.62) 78%, rgba(0,0,0,.34) 81%,
-      rgba(0,0,0,.12) 83%, rgba(0,0,0,0) 84.5%);
+      rgba(0,0,0,.78) 11%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 100%);
     mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.16) 3%, rgba(0,0,0,.44) 7%,
-      rgba(0,0,0,.78) 11%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 70%,
-      rgba(0,0,0,.86) 74%, rgba(0,0,0,.62) 78%, rgba(0,0,0,.34) 81%,
-      rgba(0,0,0,.12) 83%, rgba(0,0,0,0) 84.5%)}
+      rgba(0,0,0,.78) 11%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 100%)}
   .waves canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   /* dissolve the photo into the page below it */
   .hero-inner{max-width:1200px; margin:0 auto; padding:0 20px;
@@ -79,7 +73,7 @@
     .hero-inner{grid-template-columns:1fr}
     .hero{padding:76px 0 150px}
     /* the stacked hero is far taller here, so the water has to open up sooner */
-    body{background-size:100% 3400px}
+    body{background-size:100% 5200px}
   }
 
   /* Cards */
@@ -116,6 +110,9 @@
   .muted{color:var(--muted); font-size:18px}
 
   .h2{font-size:28px; font-weight:800; margin:0 0 14px; letter-spacing:-.025em}
+  .section > .container > .h2{color:#f6efe6; text-shadow:0 1px 14px rgba(0,0,0,.35)}
+  footer .container{color:#d3cac2}
+  footer .container a{color:#e8ded4}
 
   /* Interests / Education titles */
   #interests.h2, #education.h2{font-size:19px; margin-top:20px; margin-bottom:10px}
@@ -762,7 +759,7 @@
       uHorizon = gl.getUniformLocation(pr, 'uHorizon');
   gl.uniform1f(uHorizon, 0.449);                       // waterline, measured off the photo
 
-  var TEX_W = 1086, TEX_H = 1448, FOCUS_Y = 0.50, ready = false;
+  var TEX_W = 1086, TEX_H = 1448, FOCUS_Y = 1.00, ready = false;
   var tex = gl.createTexture();
   var img = new Image();
   img.onload = function () {
