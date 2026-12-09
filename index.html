@@ -56,8 +56,8 @@
   @media (max-width:720px){ .header-inner{align-items:flex-start; flex-direction:column; padding:12px 20px}.nav{display:flex; flex-wrap:wrap; gap:10px}.nav a{margin-left:0} }
 
   /* Hero */
-  .hero{position:relative; overflow:hidden; padding:210px 0 500px;
-    --sea:clamp(300px, 38vw, 560px); --ramp:200px}
+  .hero{position:relative; overflow:hidden; padding:210px 0 350px;
+    --sea:clamp(300px, 38vw, 560px); --ramp:130px}
   /* Sky is now painted from the photo's own colours, sampled row by row, so its
      height no longer depends on the photo's aspect ratio. */
   .hero::before{content:""; position:absolute; left:0; right:0; top:0;
@@ -75,8 +75,8 @@
     background:linear-gradient(180deg, rgba(33,28,27,0) 0%, rgba(33,28,27,.55) 55%, #211c1b 100%)}
   .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:var(--ramp);
     z-index:-2; pointer-events:none;
-    background:linear-gradient(180deg, #211c1b 0%, #4a382c 24%, #8a6a4c 46%,
-      #c3a98c 66%, #e4d9c9 83%, #f6f3ee 96%, #f7f6f3 100%)}
+    background:linear-gradient(180deg, #211c1b 0%, #46352a 20%, #87684b 42%,
+      #c0a689 63%, #e2d7c6 81%, #f5f2ed 95%, #f7f6f3 100%)}
   .waves canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   /* dissolve the photo into the page below it */
   .hero-inner{max-width:1200px; margin:0 auto; padding:0 20px;
@@ -151,8 +151,10 @@
   /* Benchmark datasets and news */
   .benchmark-grid{display:grid; grid-template-columns:1fr; gap:14px; width:100%}
   @media (max-width:860px){ .benchmark-grid{grid-template-columns:1fr} }
-  .benchmark-item{padding:20px 0}
+  .benchmark-item{display:grid; grid-template-columns:104px 1fr; gap:20px;
+    padding:20px 0; align-items:start}
   .benchmark-item + .benchmark-item{border-top:1px solid var(--line)}
+  @media (max-width:640px){ .benchmark-item{grid-template-columns:1fr; gap:8px} }
   .benchmark-title{margin:0 0 8px; font-size:19px; line-height:1.3; letter-spacing:-.015em}
   .benchmark-desc{margin:10px 0 0; color:#475569; font-size:15px}
   .tags{display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 4px}
@@ -613,40 +615,46 @@
 
     <div class="benchmark-grid">
       <article class="benchmark-item">
-        <h3 class="benchmark-title">ASPI: Ambiguous-State Prompt Injection Benchmark</h3>
-        <div class="tags">
-          <span class="tag">Prompt Injection</span>
-          <span class="tag">LLM Agents</span>
-          <span class="tag">AI Safety</span>
-        </div>
-        <p class="benchmark-desc">
-          A benchmark of 728 task–attack scenarios for evaluating whether LLM agents become
-          more vulnerable to prompt injection when they ask clarifying questions on ambiguous tasks.
-          I contributed to this dataset as a co-first author.
-        </p>
-        <div class="link-row">
-          <a class="btn" href="https://arxiv.org/pdf/2605.17324" target="_blank" rel="noreferrer"><i class="fas fa-file-lines"></i> Paper</a>
-          <a class="btn" href="https://github.com/scaleapi/aspi" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
-          <a class="btn" href="https://huggingface.co/datasets/ScaleAI/aspi" target="_blank" rel="noreferrer">🤗 Dataset</a>
-          <a class="btn" href="https://labs.scale.com/papers/aspi" target="_blank" rel="noreferrer"><i class="fas fa-globe"></i> Post</a>
+        <div class="pub-badge">NeurIPS<span>2026</span></div>
+        <div>
+          <h3 class="benchmark-title">ASPI: Ambiguous-State Prompt Injection Benchmark</h3>
+          <div class="tags">
+            <span class="tag">Prompt Injection</span>
+            <span class="tag">LLM Agents</span>
+            <span class="tag">AI Safety</span>
+          </div>
+          <p class="benchmark-desc">
+            A benchmark of 728 task–attack scenarios for evaluating whether LLM agents become
+            more vulnerable to prompt injection when they ask clarifying questions on ambiguous tasks.
+            I contributed to this dataset as a co-first author.
+          </p>
+          <div class="link-row">
+            <a class="btn" href="https://arxiv.org/pdf/2605.17324" target="_blank" rel="noreferrer"><i class="fas fa-file-lines"></i> Paper</a>
+            <a class="btn" href="https://github.com/scaleapi/aspi" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
+            <a class="btn" href="https://huggingface.co/datasets/ScaleAI/aspi" target="_blank" rel="noreferrer">🤗 Dataset</a>
+            <a class="btn" href="https://labs.scale.com/papers/aspi" target="_blank" rel="noreferrer"><i class="fas fa-globe"></i> Post</a>
+          </div>
         </div>
       </article>
 
       <article class="benchmark-item">
-        <h3 class="benchmark-title">Global-PIQA-Nonparallel: Multilingual Commonsense Reasoning Benchmark</h3>
-        <div class="tags">
-          <span class="tag">Multilingual</span>
-          <span class="tag">Commonsense Reasoning</span>
-          <span class="tag">Evaluation</span>
-        </div>
-        <p class="benchmark-desc">
-          A large-scale multilingual benchmark for reasoning and commonsense evaluation.
-        </p>
-        <div class="link-row">
-          <a class="btn" href="https://arxiv.org/abs/2510.24081" target="_blank" rel="noreferrer"><i class="fas fa-file-lines"></i> Paper</a>
-          <a class="btn" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel" target="_blank" rel="noreferrer">🤗 Dataset</a>
-          <a class="btn" href="https://x.com/mrl_workshop/status/1983562063612887093" target="_blank" rel="noreferrer"><i class="fab fa-x-twitter"></i> X</a>
-          <a class="btn" href="https://bsky.app/profile/mrl-workshop.bsky.social/post/3m4dsfodhcc23" target="_blank" rel="noreferrer"><i class="fab fa-bluesky"></i> Bluesky</a>
+        <div class="pub-badge">NeurIPS<span>2026</span></div>
+        <div>
+          <h3 class="benchmark-title">Global-PIQA-Nonparallel: Multilingual Commonsense Reasoning Benchmark</h3>
+          <div class="tags">
+            <span class="tag">Multilingual</span>
+            <span class="tag">Commonsense Reasoning</span>
+            <span class="tag">Evaluation</span>
+          </div>
+          <p class="benchmark-desc">
+            A large-scale multilingual benchmark for reasoning and commonsense evaluation.
+          </p>
+          <div class="link-row">
+            <a class="btn" href="https://arxiv.org/abs/2510.24081" target="_blank" rel="noreferrer"><i class="fas fa-file-lines"></i> Paper</a>
+            <a class="btn" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel" target="_blank" rel="noreferrer">🤗 Dataset</a>
+            <a class="btn" href="https://x.com/mrl_workshop/status/1983562063612887093" target="_blank" rel="noreferrer"><i class="fab fa-x-twitter"></i> X</a>
+            <a class="btn" href="https://bsky.app/profile/mrl-workshop.bsky.social/post/3m4dsfodhcc23" target="_blank" rel="noreferrer"><i class="fab fa-bluesky"></i> Bluesky</a>
+          </div>
         </div>
       </article>
     </div>
