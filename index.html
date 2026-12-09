@@ -30,7 +30,7 @@
 <style>
   :root{
     --bg:#ffffff; --text:#0f172a; --muted:#64748b;
-    --line:rgba(15,23,42,.09); --card:rgba(255,255,255,.78);
+    --line:rgba(15,23,42,.09); --card:rgba(255,255,255,.93);
     --chip: rgba(255,255,255,.72); --shadow:0 14px 36px rgba(15,23,42,.08);
     --brand:#059669; --brand-dark:#047857; --brand-soft:#ecfdf5;
     --accent1:#d1fae5; --accent2:#bbf7d0; --accent3:#a7f3d0;
@@ -55,22 +55,23 @@
   /* Hero */
   .hero{position:relative; overflow:hidden; padding:68px 0 38px}
   .waves{position:absolute; inset:0; z-index:-2;
-    background: radial-gradient(1000px 420px at 10% 20%, var(--accent1), transparent 62%),
-               radial-gradient(1050px 460px at 88% 18%, var(--accent2), transparent 60%),
-               linear-gradient(135deg, #f0fdf4, #dcfce7 46%, #ecfdf5)}
+    background: linear-gradient(180deg,
+      #e6cc77 0%, #e8a63a 26%, #ef7a1e 42%, #f9521020 0%, #fa4a0e 54%, #ff3503 62%, #ff3503 100%)}
   .waves::before, .waves::after{
     content:""; position:absolute; left:0; right:0; bottom:0;
     background-repeat:repeat-x; background-position:0 bottom; pointer-events:none}
+  /* far water: lighter slate, lit crest */
   .waves::before{
-    height:155px; opacity:.6; background-size:1200px 155px;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'%3E%3Cpath d='M0,64 C180,104 360,24 600,64 C840,104 1020,24 1200,64 L1200,140 L0,140 Z' fill='%236ee7b7'/%3E%3C/svg%3E");
-    animation:wave-back 26s linear infinite}
+    height:215px; opacity:.92; background-size:1300px 215px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0,92 C150,168 330,18 600,92 C870,166 1050,20 1200,92 L1200,200 L0,200 Z' fill='%23415a68'/%3E%3Cpath d='M0,92 C150,168 330,18 600,92 C870,166 1050,20 1200,92' fill='none' stroke='%23ffae5c' stroke-width='5' opacity='.8'/%3E%3C/svg%3E");
+    animation:wave-back 28s linear infinite}
+  /* near water: deeper, faster */
   .waves::after{
-    height:112px; opacity:.5; background-size:1200px 112px;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'%3E%3Cpath d='M0,80 C200,40 380,120 600,80 C820,40 1010,120 1200,80 L1200,140 L0,140 Z' fill='%2334d399'/%3E%3C/svg%3E");
-    animation:wave-front 17s linear infinite reverse}
-  @keyframes wave-back{from{background-position-x:0} to{background-position-x:-1200px}}
-  @keyframes wave-front{from{background-position-x:0} to{background-position-x:-1200px}}
+    height:150px; opacity:.96; background-size:1050px 150px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0,112 C180,34 400,186 600,112 C800,38 1020,184 1200,112 L1200,200 L0,200 Z' fill='%23223640'/%3E%3Cpath d='M0,112 C180,34 400,186 600,112 C800,38 1020,184 1200,112' fill='none' stroke='%23e8904a' stroke-width='4' opacity='.55'/%3E%3C/svg%3E");
+    animation:wave-front 18s linear infinite reverse}
+  @keyframes wave-back{from{background-position-x:0} to{background-position-x:-1300px}}
+  @keyframes wave-front{from{background-position-x:0} to{background-position-x:-1050px}}
   @media (prefers-reduced-motion: reduce){
     .waves::before, .waves::after{animation:none}}
   .hero-inner{max-width:1200px; margin:0 auto; padding:0 20px;
