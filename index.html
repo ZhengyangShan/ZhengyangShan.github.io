@@ -70,8 +70,7 @@
 
   /* Hero */
   .hero{position:relative; overflow:hidden; display:flex; align-items:center;
-    min-height:clamp(640px, 76vh, 900px); padding:48px 0 calc(var(--ramp) + 24px);
-    --ramp:130px}
+    min-height:clamp(640px, 76vh, 900px); padding:48px 0 64px}
   .hero-content{position:relative; z-index:1; width:100%}
   .waves{position:absolute; inset:0; z-index:-2;
     background:#595c66 url("images/ocean.jpg") center center / cover no-repeat}
@@ -80,11 +79,6 @@
     background:linear-gradient(180deg, rgba(6,10,16,.10) 0%, rgba(6,10,16,.17) 22%,
       rgba(6,10,16,.36) 46%, rgba(6,10,16,.48) 72%, rgba(6,10,16,.44) 100%)}
   /* water runs out into the page */
-  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:var(--ramp);
-    z-index:-1; pointer-events:none;
-    background:linear-gradient(180deg, rgba(86,96,112,0) 0%, rgba(92,104,122,.32) 28%,
-      rgba(123,139,159,.64) 50%, rgba(169,183,199,.85) 70%, rgba(214,223,232,.95) 86%,
-      #e9eef3 96%, #edf1f5 100%)}
 
   /* the intro now sits on the photograph, so it inverts */
   .hero-content{text-shadow:0 1px 3px rgba(0,0,0,.45), 0 3px 18px rgba(0,0,0,.40)}
@@ -110,11 +104,10 @@
     /* The source photo is only 724px tall. Stretching it over a 1200px stacked
        hero meant a ~4x upsample on a 2x screen. Keeping it to a band that the
        portrait alone sits on brings that down to ~1.5x. */
-    .hero{--photo:540px; --ramp:100px; min-height:auto; padding:36px 0 0}
+    .hero{--photo:540px; min-height:auto; padding:36px 0 0}
     .waves{top:0; bottom:auto; height:var(--photo);
       background-size:cover; background-position:26% center}
     .hero::before{bottom:auto; height:var(--photo)}
-    .hero::after{top:calc(var(--photo) - var(--ramp)); bottom:auto}
     .hero-inner{gap:0}
     .profile-card{min-height:calc(var(--photo) - 86px)}
     /* past the photo the page takes over, so the text flips back to dark */
