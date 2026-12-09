@@ -70,7 +70,10 @@
   @media (max-width:980px){
     .hero-inner{grid-template-columns:1fr}
     .hero{padding:76px 0 150px}
-    body{background-size:100% 3100px}
+    /* the stacked hero is far taller here, so the water has to open up sooner */
+    body{background-size:100% 3100px;
+      background-image:linear-gradient(180deg, #2a2320 0%, #2a2320 47%, #b5a89c 51.5%,
+        #e6e1da 58%, #f8f6f4 70%, #ffffff 100%)}
   }
 
   /* Cards */
