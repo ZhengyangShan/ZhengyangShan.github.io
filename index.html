@@ -108,6 +108,8 @@
   @media (max-width:980px){
     .hero-inner{grid-template-columns:1fr}
     .hero{min-height:auto; padding:40px 0 calc(var(--ramp) + 20px); --ramp:100px}
+    /* a portrait hero would be almost all sky, so crop some of it */
+    .waves{background-size:auto 145%; background-position:center bottom}
     .profile-card{text-align:center}
     .profile-card .avatar-wrap{margin-left:auto; margin-right:auto}
     .profile-card .name{text-align:center}
@@ -876,6 +878,11 @@
     var ca = w / h, ta = TEX_W / TEX_H, sx = 1, sy = 1, ox = 0, oy = 0;
     if (ca > ta) { sy = ta / ca; oy = (1 - sy) * FOCUS_Y; }
     else { sx = ca / ta; ox = (1 - sx) * 0.5; }
+    if (w <= 720 && ca <= ta) {
+      // match the CSS: show 1/1.45 of the frame, anchored to the waterline side
+      sy = 1 / 1.45; oy = 1 - sy;
+      sx = sy * ca / ta; ox = (1 - sx) * 0.5;
+    }
     gl.uniform2f(uScale, sx, sy); gl.uniform2f(uOff, ox, oy);
   }
   addEventListener('resize', resize, { passive: true });
