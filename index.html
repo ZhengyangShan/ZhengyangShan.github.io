@@ -40,7 +40,7 @@
   html,body{margin:0;padding:0; scroll-behavior:smooth}
   body{font-family:"Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--text); background:#ffffff; line-height:1.55}
   body{
-    background-image:linear-gradient(180deg, #6c8191 0%, #6c8191 48%, #9bb8c9 62%, #dfecf3 78%, #f6fafc 90%, #ffffff 100%);
+    background-image:linear-gradient(180deg, #2a2320 0%, #2a2320 44%, #8a7a6b 54%, #cfc6bc 64%, #f0ece7 76%, #fbfaf8 88%, #ffffff 100%);
     background-repeat:no-repeat; background-size:100% 1500px}
   a{color:var(--brand); text-underline-offset:3px}
   a:hover{color:var(--brand-dark)}
@@ -58,13 +58,13 @@
   /* Hero */
   .hero{position:relative; overflow:hidden; padding:136px 0 190px}
   .waves{position:absolute; inset:0; z-index:-2;
-    background:#14384d url("images/sunset-sea.jpg") center 32% / cover no-repeat;
+    background:#14384d url("images/sunset-sea.jpg") center 50% / cover no-repeat;
     }
   .waves canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   /* dissolve the photo into the page below it */
   .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:96px;
     z-index:-1; pointer-events:none;
-    background:linear-gradient(180deg, rgba(108,129,145,0) 0%, rgba(108,129,145,.65) 62%, #6c8191 100%)}
+    background:linear-gradient(180deg, rgba(42,35,32,0) 0%, rgba(42,35,32,.62) 62%, #2a2320 100%)}
   .hero-inner{max-width:1200px; margin:0 auto; padding:0 20px;
     display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:stretch}
   @media (max-width:980px){
@@ -716,15 +716,15 @@
     '  float w = sin(yy * f        - uTime * 1.25) * 0.50',
     '          + sin(yy * f * 1.73 + base.x * 17.0 - uTime * 1.95) * 0.30',
     '          + sin(yy * f * 0.54 - base.x *  9.0 - uTime * 0.80) * 0.45;',
-    '  float amp = (0.00035 + d * d * 0.0062) * gate;',
+    '  float amp = (0.00022 + d * d * 0.0040) * gate;',
     '  vec2 tc = base + vec2(w * amp * 1.75, w * amp * 0.55);',
     '  vec3 col = texture2D(uTex, clamp(tc, 0.001, 0.999)).rgb;',
     '  float crest = smoothstep(0.58, 1.18, w) * d * gate;',
-    '  col += vec3(1.0, 0.70, 0.36) * crest * 0.17;',  // sun catching the crests
+    '  col += vec3(1.0, 0.74, 0.40) * crest * 0.10;',  // sun catching the crests
     '  vec3 lift = (col - 0.5) * 1.12 + 0.5;',
     '  float lv = dot(lift, vec3(0.2126, 0.7152, 0.0722));',
     '  lift = mix(vec3(lv), lift, 1.14);',
-    '  col = mix(col, clamp(lift, 0.0, 1.0), gate * 0.85);',  // crisp water, untouched sky
+    '  col = mix(col, clamp(lift, 0.0, 1.0), gate * 0.60);',  // crisp water, untouched sky
     '  gl_FragColor = vec4(col, 1.0);',
     '}'
   ].join('\n');
@@ -751,9 +751,9 @@
       uScale = gl.getUniformLocation(pr, 'uScale'),
       uOff = gl.getUniformLocation(pr, 'uOff'),
       uHorizon = gl.getUniformLocation(pr, 'uHorizon');
-  gl.uniform1f(uHorizon, 0.38);                        // where the waterline sits in the photo
+  gl.uniform1f(uHorizon, 0.449);                       // waterline, measured off the photo
 
-  var TEX_W = 1125, TEX_H = 1500, FOCUS_Y = 0.32, ready = false;
+  var TEX_W = 1086, TEX_H = 1448, FOCUS_Y = 0.50, ready = false;
   var tex = gl.createTexture();
   var img = new Image();
   img.onload = function () {
