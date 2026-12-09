@@ -59,15 +59,12 @@
   .hero{position:relative; overflow:hidden; padding:136px 0 190px}
   .waves{position:absolute; inset:0; z-index:-2;
     background:#14384d url("images/sunset-sea.jpg") center 32% / cover no-repeat;
-    animation:sea-drift 38s ease-in-out infinite alternate; will-change:transform}
-  @keyframes sea-drift{
-    from{transform:scale(1.05)}
-    to{transform:scale(1.14) translate3d(-1.6%, -1.1%, 0)}}
+    }
+  .waves canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   /* dissolve the photo into the page below it */
   .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:200px;
     z-index:-1; pointer-events:none;
     background:linear-gradient(180deg, rgba(227,239,246,0) 0%, rgba(227,239,246,.55) 55%, #e3eff6 100%)}
-  @media (prefers-reduced-motion: reduce){ .waves{animation:none} }
   .hero-inner{max-width:1200px; margin:0 auto; padding:0 20px;
     display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:stretch}
   @media (max-width:980px){
@@ -146,6 +143,7 @@
 
   /* Shared panel + row rhythm: News, Teaching, Services */
   .news-scroll, .entry-card {
+    transition:transform .25s cubic-bezier(.2,.6,.2,1), box-shadow .25s, border-color .25s;
     border: 1px solid var(--line);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.94);
@@ -297,7 +295,7 @@
 </header>
 
 <main class="hero">
-  <div class="waves" aria-hidden="true"></div>
+  <div class="waves" aria-hidden="true"><canvas id="sea"></canvas></div>
   <div class="hero-inner">
 
     <!-- LEFT -->
@@ -381,7 +379,7 @@
   <div class="container">
     <div class="h2">News</div>
 
-    <div class="news-scroll">
+    <div class="news-scroll lift">
       <div class="news-item">
         <time>Oct 2026</time>
         <div>
@@ -624,7 +622,7 @@
   <div class="container">
     <div class="h2">Teaching Experience</div>
 
-    <div class="entry-card">
+    <div class="entry-card lift">
       <p class="entry-group">Boston University</p>
 
       <div class="entry">
@@ -657,7 +655,7 @@
   <div class="container">
     <div class="h2">Services</div>
 
-    <div class="entry-card">
+    <div class="entry-card lift">
       <div class="entry">
         <span class="when">Organizer</span>
         <div>
@@ -689,6 +687,123 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<script>
+/* Live water: the hero photo, with the sea below the horizon rippling in real time.
+   Falls back silently to the still CSS background when WebGL is unavailable. */
+(function () {
+  var cv = document.getElementById('sea');
+  if (!cv) return;
+  var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false });
+  if (!gl) return;
+
+  var VS = 'attribute vec2 p; varying vec2 vUv;' +
+    'void main(){ vUv = vec2(p.x*0.5+0.5, 0.5-p.y*0.5); gl_Position = vec4(p,0.0,1.0); }';
+
+  var FS = [
+    'precision highp float;',
+    'uniform sampler2D uTex; uniform float uTime; uniform float uHorizon;',
+    'uniform vec2 uScale; uniform vec2 uOff;',
+    'varying vec2 vUv;',
+    'void main(){',
+    '  vec2 base = vUv * uScale + uOff;',
+    '  base.x += sin(uTime * 0.05) * 0.004;',          // barely-there drift
+    '  float yy = base.y - uHorizon;',
+    '  float d  = clamp(yy / max(1.0 - uHorizon, 0.001), 0.0, 1.0);',
+    '  float gate = smoothstep(0.0, 0.025, yy);',
+    '  float f = 38.0 + 300.0 * (1.0 - d);',           // tight near the horizon, broad up close
+    '  float w = sin(yy * f        - uTime * 1.25) * 0.50',
+    '          + sin(yy * f * 1.73 + base.x * 17.0 - uTime * 1.95) * 0.30',
+    '          + sin(yy * f * 0.54 - base.x *  9.0 - uTime * 0.80) * 0.45;',
+    '  float amp = (0.00035 + d * d * 0.0062) * gate;',
+    '  vec2 tc = base + vec2(w * amp * 1.75, w * amp * 0.55);',
+    '  vec3 col = texture2D(uTex, clamp(tc, 0.001, 0.999)).rgb;',
+    '  float crest = smoothstep(0.62, 1.22, w) * d * gate;',
+    '  col += vec3(1.0, 0.70, 0.36) * crest * 0.13;',  // sun catching the crests
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  function sh(type, src) {
+    var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+    return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null;
+  }
+  var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return;
+  var pr = gl.createProgram();
+  gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(pr, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  var uTime = gl.getUniformLocation(pr, 'uTime'),
+      uScale = gl.getUniformLocation(pr, 'uScale'),
+      uOff = gl.getUniformLocation(pr, 'uOff'),
+      uHorizon = gl.getUniformLocation(pr, 'uHorizon');
+  gl.uniform1f(uHorizon, 0.38);                        // where the waterline sits in the photo
+
+  var TEX_W = 1125, TEX_H = 1500, FOCUS_Y = 0.32, ready = false;
+  var tex = gl.createTexture();
+  var img = new Image();
+  img.onload = function () {
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    TEX_W = img.naturalWidth; TEX_H = img.naturalHeight;
+    ready = true; resize();
+  };
+  img.src = 'images/sunset-sea.jpg';
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(cv.clientWidth, 1), h = Math.max(cv.clientHeight, 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    gl.viewport(0, 0, cv.width, cv.height);
+    // reproduce background-size:cover with background-position:center FOCUS_Y
+    var ca = w / h, ta = TEX_W / TEX_H, sx = 1, sy = 1, ox = 0, oy = 0;
+    if (ca > ta) { sy = ta / ca; oy = (1 - sy) * FOCUS_Y; }
+    else { sx = ca / ta; ox = (1 - sx) * 0.5; }
+    gl.uniform2f(uScale, sx, sy); gl.uniform2f(uOff, ox, oy);
+  }
+  addEventListener('resize', resize, { passive: true });
+
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  var t0 = performance.now(), raf = null, visible = true;
+
+  function frame(now) {
+    raf = null;
+    if (!ready) { raf = requestAnimationFrame(frame); return; }
+    gl.uniform1f(uTime, (now - t0) / 1000);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (visible && !still.matches) raf = requestAnimationFrame(frame);
+  }
+  function start() { if (raf === null) raf = requestAnimationFrame(frame); }
+
+  // stop drawing when the hero is scrolled away or the tab is hidden
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible) start();
+    }, { threshold: 0 }).observe(cv);
+  }
+  document.addEventListener('visibilitychange', function () {
+    visible = !document.hidden; if (visible) start();
+  });
+  still.addEventListener && still.addEventListener('change', start);
+
+  resize(); start();
+})();
 </script>
 
 </body>
