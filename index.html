@@ -4,20 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Zhengyang Shan</title>
-<meta name="description" content="PhD Candidate at Boston University. Fairness, interpretability, and evaluation of LLMs." />
+<meta name="description" content="PhD Candidate at Boston University. LLM evaluation, interpretability, and AI safety." />
 <meta name="keywords" content="Zhengyang Shan, Boston University, PhD">
 <link rel="canonical" href="https://zhengyangshan.github.io/" />
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zhengyang Shan | PhD Candidate at BU">
-<meta property="og:description" content="Fairness, interpretability, and evaluation of LLMs.">
+<meta property="og:description" content="LLM evaluation, interpretability, and AI safety.">
 <meta property="og:url" content="https://zhengyangshan.github.io/">
 <meta property="og:image" content="https://zhengyangshan.github.io/images/headshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- Font Awesome icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 
 <!-- Modern web font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,6 +58,21 @@
     background: radial-gradient(1000px 420px at 10% 20%, var(--accent1), transparent 62%),
                radial-gradient(1050px 460px at 88% 18%, var(--accent2), transparent 60%),
                linear-gradient(135deg, #f0fdf4, #dcfce7 46%, #ecfdf5)}
+  .waves::before, .waves::after{
+    content:""; position:absolute; left:0; right:0; bottom:0;
+    background-repeat:repeat-x; background-position:0 bottom; pointer-events:none}
+  .waves::before{
+    height:130px; opacity:.5; background-size:1200px 130px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'%3E%3Cpath d='M0,64 C180,104 360,24 600,64 C840,104 1020,24 1200,64 L1200,140 L0,140 Z' fill='%23a7f3d0'/%3E%3C/svg%3E");
+    animation:wave-back 26s linear infinite}
+  .waves::after{
+    height:96px; opacity:.45; background-size:1200px 96px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'%3E%3Cpath d='M0,80 C200,40 380,120 600,80 C820,40 1010,120 1200,80 L1200,140 L0,140 Z' fill='%236ee7b7'/%3E%3C/svg%3E");
+    animation:wave-front 17s linear infinite reverse}
+  @keyframes wave-back{from{background-position-x:0} to{background-position-x:-1200px}}
+  @keyframes wave-front{from{background-position-x:0} to{background-position-x:-1200px}}
+  @media (prefers-reduced-motion: reduce){
+    .waves::before, .waves::after{animation:none}}
   .hero-inner{max-width:1200px; margin:0 auto; padding:0 20px;
     display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:stretch}
   @media (max-width:980px){ .hero-inner{grid-template-columns:1fr} }
@@ -131,17 +146,21 @@
   .tag{font-size:12px; font-weight:750; color:var(--brand-dark); background:var(--brand-soft); border:1px solid rgba(5,150,105,.15); border-radius:999px; padding:5px 8px}
   .link-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
 
-  .news-scroll {
+  /* Shared panel + row rhythm: News, Teaching, Services */
+  .news-scroll, .entry-card {
     border: 1px solid var(--line);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.65);
     padding: 0 20px;
-    max-height: 132px;
+  }
+
+  .news-scroll {
+    max-height: 190px;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
-  .news-item {
+  .news-item, .entry {
     display: grid;
     grid-template-columns: 140px 1fr;
     gap: 16px;
@@ -149,10 +168,29 @@
     align-items: start;
   }
 
-  .news-item + .news-item { border-top: 1px solid var(--line); }
+  .news-item + .news-item,
+  .entry + .entry { border-top: 1px solid var(--line); }
+
+  .entry > .when { color: var(--muted); margin-top: 2px; }
+  .entry a { text-decoration: none; }
+  .entry a:hover { text-decoration: underline; }
+  .entry-lines > * + * { margin-top: 6px; }
+  .entry-note {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .entry-group {
+    margin: 0;
+    padding: 16px 0 0;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .entry-group + .entry { padding-top: 10px; }
 
   @media (max-width: 560px) {
-    .news-item { grid-template-columns: 1fr; gap: 4px; }
+    .news-item, .entry { grid-template-columns: 1fr; gap: 4px; }
   }
 
   .news-item time {
@@ -252,8 +290,8 @@
     <a class="brand" href="#top">Zhengyang Shan</a>
     <nav class="nav">
       <a href="#news">News</a>
-      <a href="#benchmarks">Benchmark Datasets</a>
       <a href="#publications">Selected Publications</a>
+      <a href="#benchmarks">Benchmark Datasets</a>
       <a href="#teaching">Teaching</a>
       <a href="#services">Services</a>
     </nav>
@@ -307,7 +345,7 @@
         <li class="chip">AI Safety</li>
         <li class="chip">Interpretability</li>
         <li class="chip">Evaluation</li>
-        <li class="chip">LLMs Personalization</li>
+        <li class="chip">LLM Personalization</li>
       </ul>
 
       <div id="education" class="h2">Education</div>
@@ -371,54 +409,6 @@
   </div>
 </section>
 
-
-<!-- Benchmark Datasets -->
-<section id="benchmarks" class="section">
-  <div class="container">
-    <div class="h2">Benchmark Datasets</div>
-
-    <div class="benchmark-grid">
-      <article class="benchmark-item lift">
-        <h3 class="benchmark-title">ASPI: Ambiguous-State Prompt Injection Benchmark</h3>
-        <div class="tags">
-          <span class="tag">Prompt Injection</span>
-          <span class="tag">LLM Agents</span>
-          <span class="tag">AI Safety</span>
-        </div>
-        <p class="benchmark-desc">
-          A benchmark of 728 task–attack scenarios for evaluating whether LLM agents become
-          more vulnerable to prompt injection when they ask clarifying questions on ambiguous tasks.
-          I contributed to this dataset as a co-first author.
-        </p>
-        <div class="link-row">
-          <a class="btn" href="https://arxiv.org/pdf/2605.17324" target="_blank" rel="noreferrer">📄 Paper</a>
-          <a class="btn" href="https://github.com/scaleapi/aspi" target="_blank" rel="noreferrer">💻 GitHub</a>
-          <a class="btn" href="https://huggingface.co/datasets/ScaleAI/aspi" target="_blank" rel="noreferrer">🤗 Dataset</a>
-          <a class="btn" href="https://labs.scale.com/papers/aspi" target="_blank" rel="noreferrer">🌐 Post</a>
-        </div>
-      </article>
-
-      <article class="benchmark-item lift">
-        <h3 class="benchmark-title">Global-PIQA-Nonparallel: Multilingual Commonsense Reasoning Benchmark</h3>
-        <div class="tags">
-          <span class="tag">Multilingual</span>
-          <span class="tag">Commonsense Reasoning</span>
-          <span class="tag">Evaluation</span>
-        </div>
-        <p class="benchmark-desc">
-          A large-scale multilingual benchmark for reasoning and commonsense evaluation.
-        </p>
-        <div class="link-row">
-          <a class="btn" href="https://arxiv.org/abs/2510.24081" target="_blank" rel="noreferrer">📄 Paper</a>
-          <a class="btn" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel" target="_blank" rel="noreferrer">🤗 Dataset</a>
-          <a class="btn" href="https://x.com/mrl_workshop/status/1983562063612887093" target="_blank" rel="noreferrer">🐦 Twitter/X</a>
-          <a class="btn" href="https://bsky.app/profile/mrl-workshop.bsky.social/post/3m4dsfodhcc23" target="_blank" rel="noreferrer">🌐 BlueSky</a>
-        </div>
-      </article>
-    </div>
-
-  </div>
-</section>
 
 <!-- Publications -->
 <section id="publications" class="section">
@@ -583,46 +573,84 @@
   </div>
 </section>
 
+<!-- Benchmark Datasets -->
+<section id="benchmarks" class="section">
+  <div class="container">
+    <div class="h2">Benchmark Datasets</div>
+
+    <div class="benchmark-grid">
+      <article class="benchmark-item lift">
+        <h3 class="benchmark-title">ASPI: Ambiguous-State Prompt Injection Benchmark</h3>
+        <div class="tags">
+          <span class="tag">Prompt Injection</span>
+          <span class="tag">LLM Agents</span>
+          <span class="tag">AI Safety</span>
+        </div>
+        <p class="benchmark-desc">
+          A benchmark of 728 task–attack scenarios for evaluating whether LLM agents become
+          more vulnerable to prompt injection when they ask clarifying questions on ambiguous tasks.
+          I contributed to this dataset as a co-first author.
+        </p>
+        <div class="link-row">
+          <a class="btn" href="https://arxiv.org/pdf/2605.17324" target="_blank" rel="noreferrer"><i class="fas fa-file-lines"></i> Paper</a>
+          <a class="btn" href="https://github.com/scaleapi/aspi" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
+          <a class="btn" href="https://huggingface.co/datasets/ScaleAI/aspi" target="_blank" rel="noreferrer">🤗 Dataset</a>
+          <a class="btn" href="https://labs.scale.com/papers/aspi" target="_blank" rel="noreferrer"><i class="fas fa-globe"></i> Post</a>
+        </div>
+      </article>
+
+      <article class="benchmark-item lift">
+        <h3 class="benchmark-title">Global-PIQA-Nonparallel: Multilingual Commonsense Reasoning Benchmark</h3>
+        <div class="tags">
+          <span class="tag">Multilingual</span>
+          <span class="tag">Commonsense Reasoning</span>
+          <span class="tag">Evaluation</span>
+        </div>
+        <p class="benchmark-desc">
+          A large-scale multilingual benchmark for reasoning and commonsense evaluation.
+        </p>
+        <div class="link-row">
+          <a class="btn" href="https://arxiv.org/abs/2510.24081" target="_blank" rel="noreferrer"><i class="fas fa-file-lines"></i> Paper</a>
+          <a class="btn" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel" target="_blank" rel="noreferrer">🤗 Dataset</a>
+          <a class="btn" href="https://x.com/mrl_workshop/status/1983562063612887093" target="_blank" rel="noreferrer"><i class="fab fa-x-twitter"></i> X</a>
+          <a class="btn" href="https://bsky.app/profile/mrl-workshop.bsky.social/post/3m4dsfodhcc23" target="_blank" rel="noreferrer"><i class="fab fa-bluesky"></i> Bluesky</a>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
 <!-- Teaching -->
 <section id="teaching" class="section">
   <div class="container">
     <div class="h2">Teaching Experience</div>
 
-    <div class="cards">
-      <div class="card-plain lift">
-        <p style="margin:0;font-weight:800">📚 Boston University</p>
-        <ul class="list">
-          <li>
-            <a href="https://www.bu.edu/summer/high-school-programs/rise-internship-practicum/" target="_blank" rel="noreferrer">
-              RISE Practicum in Data Science
-            </a>
-            — <em>Summer 2025</em>
-          </li>
+    <div class="entry-card">
+      <p class="entry-group">Boston University</p>
 
-          <li>
-            <a href="https://www.bu.edu/academics/cds/courses/cds-ds-340/" target="_blank" rel="noreferrer">
-              CDS DS 340 — Introduction to Machine Learning and AI
-            </a>
-            — <em>Fall 2024 &amp; Spring 2025</em>
-          </li>
+      <div class="entry">
+        <span class="when">Summer 2025</span>
+        <div>
+          <a href="https://www.bu.edu/summer/high-school-programs/rise-internship-practicum/" target="_blank" rel="noreferrer">RISE Practicum in Data Science</a>
+        </div>
+      </div>
 
-          <li>
-            <a href="https://www.bu.edu/academics/cds/courses/cds-ds-380/" target="_blank" rel="noreferrer">
-              CDS DS 380 — Data, Society and Ethics
-            </a>
-            — <em>Spring 2023</em><br>
-            <span style="color: var(--muted); font-size: 16px;">
-              Participated in the development of the
-              <a href="https://www.bu.edu/cds-faculty/culture-community/gaia-policy/" target="_blank" rel="noreferrer">
-                Gaia Policy
-              </a>
-              on responsible AI and data ethics.
-            </span>
-          </li>
-        </ul>
+      <div class="entry">
+        <span class="when">Fall 2024 &amp; Spring 2025</span>
+        <div>
+          <a href="https://www.bu.edu/academics/cds/courses/cds-ds-340/" target="_blank" rel="noreferrer">CDS DS 340 — Introduction to Machine Learning and AI</a>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="when">Spring 2023</span>
+        <div>
+          <a href="https://www.bu.edu/academics/cds/courses/cds-ds-380/" target="_blank" rel="noreferrer">CDS DS 380 — Data, Society and Ethics</a>
+          <p class="entry-note">Participated in the development of the <a href="https://www.bu.edu/cds-faculty/culture-community/gaia-policy/" target="_blank" rel="noreferrer">Gaia Policy</a> on responsible AI and data ethics.</p>
+        </div>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -631,34 +659,22 @@
   <div class="container">
     <div class="h2">Services</div>
 
-    <div class="cards">
-      <div class="card-plain lift">
-        <p style="margin:0;font-weight:800">🗓️ Organizer</p>
-        <ul class="list">
-          <li>
-            <a href="https://nemiconf.github.io/summer26/" target="_blank" rel="noreferrer">
-              The 3rd New England Mechanistic Interpretability (NEMI) Workshop
-            </a>
-          </li>
-        </ul>
+    <div class="entry-card">
+      <div class="entry">
+        <span class="when">Organizer</span>
+        <div>
+          <a href="https://nemiconf.github.io/summer26/" target="_blank" rel="noreferrer">The 3rd New England Mechanistic Interpretability (NEMI) Workshop</a>
+        </div>
+      </div>
 
-        <p style="margin:14px 0 0;font-weight:800">📝 Reviewer</p>
-        <ul class="list">
-          <li>
-            <a href="https://fagen-workshop.github.io/" target="_blank" rel="noreferrer">
-              ICML 2026 Workshop FAGEN
-            </a>
-          </li>
-
-          <li>
-            <a href="https://blackboxnlp.github.io/2026/" target="_blank" rel="noreferrer">
-              EMNLP 2026 Workshop BlackboxNLP
-            </a>
-          </li>
-        </ul>
+      <div class="entry">
+        <span class="when">Reviewer</span>
+        <div class="entry-lines">
+          <div><a href="https://fagen-workshop.github.io/" target="_blank" rel="noreferrer">ICML 2026 Workshop FAGEN</a></div>
+          <div><a href="https://blackboxnlp.github.io/2026/" target="_blank" rel="noreferrer">EMNLP 2026 Workshop BlackboxNLP</a></div>
+        </div>
       </div>
     </div>
-
   </div>
 </section>
 
