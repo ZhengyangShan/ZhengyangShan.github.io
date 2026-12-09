@@ -56,15 +56,23 @@
   @media (max-width:720px){ .header-inner{align-items:flex-start; flex-direction:column; padding:12px 20px}.nav{display:flex; flex-wrap:wrap; gap:10px}.nav a{margin-left:0} }
 
   /* Hero */
-  .hero{position:relative; overflow:hidden; padding:210px 0 300px}
-  .hero::before{content:""; position:absolute; inset:0; z-index:-3; pointer-events:none;
-    background:linear-gradient(180deg, #f3ece2 0%, #f3ece2 8%, #8a6a44 18%, #211c1b 34%, #211c1b 100%)}
-  .waves{position:absolute; inset:0; z-index:-2;
-    background:#14384d url("images/sunset-sea.jpg") center bottom / cover no-repeat;
-    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.16) 3%, rgba(0,0,0,.44) 7%,
-      rgba(0,0,0,.78) 11%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 100%);
-    mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.16) 3%, rgba(0,0,0,.44) 7%,
-      rgba(0,0,0,.78) 11%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 100%)}
+  .hero{position:relative; overflow:hidden; padding:210px 0 300px;
+    --sea:clamp(300px, 38vw, 560px)}
+  /* Sky is now painted from the photo's own colours, sampled row by row, so its
+     height no longer depends on the photo's aspect ratio. */
+  .hero::before{content:""; position:absolute; left:0; right:0; top:0;
+    bottom:calc(var(--sea) - 1px); z-index:-3; pointer-events:none;
+    background:
+      radial-gradient(130% 62% at 52% 100%, rgba(255,216,150,.50), rgba(255,122,22,.16) 44%, transparent 72%),
+      linear-gradient(180deg, #f5efe6 0%, #9b8d6e 3.5%, #71654f 8%, #827153 15.4%, #9d8055 24.6%,
+      #ba8b4d 35.6%, #d6923d 46.6%, #e89026 57.7%, #e27512 68.7%,
+      #df6007 77.9%, #d13f05 86.2%, #d43506 92.6%, #bc260b 97.2%, #8a401e 100%)}
+  .waves{position:absolute; left:0; right:0; bottom:0; height:var(--sea); z-index:-2;
+    background:#8a401e url("images/sea.jpg") center top / cover no-repeat}
+  /* water runs out into the page colour: dark into dark, so no grey band */
+  .waves::after{content:""; position:absolute; left:0; right:0; bottom:0; height:110px;
+    z-index:1; pointer-events:none;
+    background:linear-gradient(180deg, rgba(33,28,27,0) 0%, rgba(33,28,27,.55) 55%, #211c1b 100%)}
   .waves canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   /* dissolve the photo into the page below it */
   .hero-inner{max-width:1200px; margin:0 auto; padding:0 20px;
@@ -757,9 +765,9 @@
       uScale = gl.getUniformLocation(pr, 'uScale'),
       uOff = gl.getUniformLocation(pr, 'uOff'),
       uHorizon = gl.getUniformLocation(pr, 'uHorizon');
-  gl.uniform1f(uHorizon, 0.449);                       // waterline, measured off the photo
+  gl.uniform1f(uHorizon, 0.0);                         // the crop is water from its first row
 
-  var TEX_W = 1086, TEX_H = 1448, FOCUS_Y = 1.00, ready = false;
+  var TEX_W = 1086, TEX_H = 798, FOCUS_Y = 0.00, ready = false;
   var tex = gl.createTexture();
   var img = new Image();
   img.onload = function () {
@@ -773,7 +781,7 @@
     TEX_W = img.naturalWidth; TEX_H = img.naturalHeight;
     ready = true; resize();
   };
-  img.src = 'images/sunset-sea.jpg';
+  img.src = 'images/sea.jpg';
 
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
