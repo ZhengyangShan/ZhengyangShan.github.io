@@ -107,9 +107,25 @@
   .profile-card, .intro-card{background:none; border:0; box-shadow:none; padding:0}
   @media (max-width:980px){
     .hero-inner{grid-template-columns:1fr}
-    .hero{min-height:auto; padding:40px 0 calc(var(--ramp) + 20px); --ramp:100px}
-    /* a portrait hero would be almost all sky, so crop some of it */
-    .waves{background-size:auto 118%; background-position:26% bottom}
+    /* The source photo is only 724px tall. Stretching it over a 1200px stacked
+       hero meant a ~4x upsample on a 2x screen. Keeping it to a band that the
+       portrait alone sits on brings that down to ~1.5x. */
+    .hero{--photo:540px; --ramp:100px; min-height:auto; padding:36px 0 0}
+    .waves{top:0; bottom:auto; height:var(--photo);
+      background-size:cover; background-position:26% center}
+    .hero::before{bottom:auto; height:var(--photo)}
+    .hero::after{top:calc(var(--photo) - var(--ramp)); bottom:auto}
+    .hero-inner{gap:0}
+    .profile-card{min-height:calc(var(--photo) - 86px)}
+    /* past the photo the page takes over, so the text flips back to dark */
+    .intro-card{padding-top:26px; text-shadow:none}
+    .hero .intro-card .intro, .hero .intro-card .h2,
+    .hero .intro-card .edu-text .school{color:var(--text)}
+    .hero .intro-card .edu-text{color:#334155}
+    .hero .intro-card .strong{color:var(--brand-dark)}
+    .hero .intro-card .chip{background:rgba(255,255,255,.72);
+      border-color:var(--line); color:var(--text)}
+    .hero .intro-card .edu-line{border-bottom-color:var(--line)}
     .profile-card{text-align:center}
     .profile-card .avatar-wrap{margin-left:auto; margin-right:auto}
     .profile-card .name{text-align:center}
