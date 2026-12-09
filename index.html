@@ -57,12 +57,13 @@
 
   /* Hero */
   .hero{position:relative; overflow:hidden; padding:0;
-    height:clamp(440px, 44vw, 660px);
-    --sea:clamp(240px, 30vw, 430px); --ramp:130px}
+    height:clamp(540px, 52vw, 700px); --ramp:130px;
+    --sea:calc((100% - var(--ramp)) * .58)}
   /* Sky is now painted from the photo's own colours, sampled row by row, so its
      height no longer depends on the photo's aspect ratio. */
   .hero::before{content:""; position:absolute; left:0; right:0; top:0;
     bottom:calc(var(--sea) + var(--ramp) - 1px); z-index:-3; pointer-events:none;
+    height:calc((100% - var(--ramp)) * .42 + 1px);
     background:
       radial-gradient(130% 62% at 52% 100%, rgba(255,216,150,.50), rgba(255,122,22,.16) 44%, transparent 72%),
       linear-gradient(180deg, #f5efe6 0%, #9b8d6e 3.5%, #71654f 8%, #827153 15.4%, #9d8055 24.6%,
@@ -85,7 +86,7 @@
   .profile-card, .intro-card{background:none; border:0; box-shadow:none; padding:0}
   @media (max-width:980px){
     .hero-inner{grid-template-columns:1fr}
-    .hero{height:clamp(380px, 86vw, 520px); --sea:clamp(190px, 44vw, 260px)}
+    .hero{height:clamp(460px, 118vw, 580px); --ramp:100px}
     /* stacked cards make the hero ~3x taller, so the sky gets stretched: skip the
        hazy olive top and start warm, or it reads as grey at this height */
     .hero::before{background:
