@@ -109,7 +109,7 @@
     .hero-inner{grid-template-columns:1fr}
     .hero{min-height:auto; padding:40px 0 calc(var(--ramp) + 20px); --ramp:100px}
     /* a portrait hero would be almost all sky, so crop some of it */
-    .waves{background-size:auto 145%; background-position:center bottom}
+    .waves{background-size:auto 145%; background-position:24% bottom}
     .profile-card{text-align:center}
     .profile-card .avatar-wrap{margin-left:auto; margin-right:auto}
     .profile-card .name{text-align:center}
@@ -881,7 +881,7 @@
     if (w <= 720 && ca <= ta) {
       // match the CSS: show 1/1.45 of the frame, anchored to the waterline side
       sy = 1 / 1.45; oy = 1 - sy;
-      sx = sy * ca / ta; ox = (1 - sx) * 0.5;
+      sx = sy * ca / ta; ox = (1 - sx) * 0.24;
     }
     gl.uniform2f(uScale, sx, sy); gl.uniform2f(uOff, ox, oy);
   }
