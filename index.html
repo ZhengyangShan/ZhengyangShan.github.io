@@ -40,8 +40,8 @@
   html,body{margin:0;padding:0; scroll-behavior:smooth}
   body{font-family:"Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--text); background:#ffffff; line-height:1.55}
   body{
-    background-image:linear-gradient(180deg, #211c1b 0%, #211c1b 40%, #19100e 100%);
-    background-repeat:no-repeat; background-size:100% 3600px; background-color:#19100e}
+    background-image:linear-gradient(180deg, #f7f6f3 0%, #fbfaf9 46%, #ffffff 100%);
+    background-repeat:no-repeat; background-size:100% 1600px; background-color:#ffffff}
   a{color:var(--brand); text-underline-offset:3px}
   a:hover{color:var(--brand-dark)}
 
@@ -56,23 +56,27 @@
   @media (max-width:720px){ .header-inner{align-items:flex-start; flex-direction:column; padding:12px 20px}.nav{display:flex; flex-wrap:wrap; gap:10px}.nav a{margin-left:0} }
 
   /* Hero */
-  .hero{position:relative; overflow:hidden; padding:210px 0 300px;
-    --sea:clamp(300px, 38vw, 560px)}
+  .hero{position:relative; overflow:hidden; padding:210px 0 500px;
+    --sea:clamp(300px, 38vw, 560px); --ramp:200px}
   /* Sky is now painted from the photo's own colours, sampled row by row, so its
      height no longer depends on the photo's aspect ratio. */
   .hero::before{content:""; position:absolute; left:0; right:0; top:0;
-    bottom:calc(var(--sea) - 1px); z-index:-3; pointer-events:none;
+    bottom:calc(var(--sea) + var(--ramp) - 1px); z-index:-3; pointer-events:none;
     background:
       radial-gradient(130% 62% at 52% 100%, rgba(255,216,150,.50), rgba(255,122,22,.16) 44%, transparent 72%),
       linear-gradient(180deg, #f5efe6 0%, #9b8d6e 3.5%, #71654f 8%, #827153 15.4%, #9d8055 24.6%,
       #ba8b4d 35.6%, #d6923d 46.6%, #e89026 57.7%, #e27512 68.7%,
       #df6007 77.9%, #d13f05 86.2%, #d43506 92.6%, #bc260b 97.2%, #8a401e 100%)}
-  .waves{position:absolute; left:0; right:0; bottom:0; height:var(--sea); z-index:-2;
+  .waves{position:absolute; left:0; right:0; bottom:var(--ramp); height:var(--sea); z-index:-2;
     background:#8a401e url("images/sea.jpg") center top / cover no-repeat}
   /* water runs out into the page colour: dark into dark, so no grey band */
   .waves::after{content:""; position:absolute; left:0; right:0; bottom:0; height:110px;
     z-index:1; pointer-events:none;
     background:linear-gradient(180deg, rgba(33,28,27,0) 0%, rgba(33,28,27,.55) 55%, #211c1b 100%)}
+  .hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:var(--ramp);
+    z-index:-2; pointer-events:none;
+    background:linear-gradient(180deg, #211c1b 0%, #4a3f38 26%, #8d847c 54%,
+      #d4cfc9 80%, #f3f1ed 96%, #f7f6f3 100%)}
   .waves canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
   /* dissolve the photo into the page below it */
   .hero-inner{max-width:1200px; margin:0 auto; padding:0 20px;
@@ -88,7 +92,7 @@
         #e89026 44%, #e27512 59%, #df6007 71%, #d13f05 83%, #d43506 91%,
         #bc260b 97%, #8a401e 100%)}
     /* the stacked hero is far taller here, so the water has to open up sooner */
-    body{background-size:100% 5200px}
+    body{background-size:100% 2200px}
   }
 
   /* Cards */
@@ -125,9 +129,6 @@
   .muted{color:var(--muted); font-size:18px}
 
   .h2{font-size:28px; font-weight:800; margin:0 0 14px; letter-spacing:-.025em}
-  .section > .container > .h2{color:#f6efe6; text-shadow:0 1px 14px rgba(0,0,0,.35)}
-  footer .container{color:#d3cac2}
-  footer .container a{color:#e8ded4}
 
   /* Interests / Education titles */
   #interests.h2, #education.h2{font-size:19px; margin-top:20px; margin-bottom:10px}
@@ -150,12 +151,8 @@
   /* Benchmark datasets and news */
   .benchmark-grid{display:grid; grid-template-columns:1fr; gap:14px; width:100%}
   @media (max-width:860px){ .benchmark-grid{grid-template-columns:1fr} }
-  .benchmark-item {
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.94);
-  }
+  .benchmark-item{padding:20px 0}
+  .benchmark-item + .benchmark-item{border-top:1px solid var(--line)}
   .benchmark-title{margin:0 0 8px; font-size:19px; line-height:1.3; letter-spacing:-.015em}
   .benchmark-desc{margin:10px 0 0; color:#475569; font-size:15px}
   .tags{display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 4px}
@@ -163,13 +160,7 @@
   .link-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
 
   /* Shared panel + row rhythm: News, Teaching, Services */
-  .news-scroll, .entry-card {
-    transition:transform .25s cubic-bezier(.2,.6,.2,1), box-shadow .25s, border-color .25s;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.94);
-    padding: 0 20px;
-  }
+  .news-scroll, .entry-card{padding:0}
 
   .news-scroll {
     max-height: 190px;
@@ -237,7 +228,17 @@
   }
 
   /* Publications */
-  .pub{border:1px solid var(--line); border-radius:18px; padding:16px 18px; background:rgba(255,255,255,.94); margin-bottom:11px}
+  .pub{display:grid; grid-template-columns:104px 1fr; gap:20px; padding:20px 0; align-items:start}
+  .pub + .pub{border-top:1px solid var(--line)}
+  .pub-badge{display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1px; background:var(--brand-soft); color:var(--brand-dark);
+    border:1px solid rgba(11,111,164,.14); border-radius:10px; padding:13px 6px;
+    font-weight:800; font-size:13.5px; line-height:1.2; text-align:center}
+  .pub-badge span{font-weight:650; font-size:12px; opacity:.72}
+  @media (max-width:640px){
+    .pub{grid-template-columns:1fr; gap:8px}
+    .pub-badge{flex-direction:row; gap:6px; width:fit-content; padding:5px 11px; font-size:12.5px}
+  }
   .pub-title{font-weight:800; font-size:19px; line-height:1.3; letter-spacing:-.015em; margin:0 0 6px; color:var(--text)}
   .pub-authors{margin:0 0 4px; color:#475569; font-size:15px; line-height:1.38}
   .pub-venue{margin:0; color:var(--muted); font-size:14.5px; line-height:1.38; font-style:italic}
@@ -400,7 +401,7 @@
   <div class="container">
     <div class="h2">News</div>
 
-    <div class="news-scroll lift">
+    <div class="news-scroll">
       <div class="news-item">
         <time>Oct 2026</time>
         <div>
@@ -433,158 +434,173 @@
     <div class="h2">Selected Publications</div>
 
     <!-- Paper 1: Stylometric footprint -->
-    <article class="pub lift">
-      <h3 class="pub-title">AI Writers Have a Consistent Stylometric Footprint, but AI Editors Do Not</h3>
-      <p class="pub-authors"><span class="me">Zhengyang Shan</span>*, Yukyung Lee*, Sophie Hao <span style="color:var(--muted)">(* equal contribution)</span></p>
-      <p class="pub-venue">Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026</p>
+    <article class="pub">
+      <div class="pub-badge">EMNLP<span>2026</span></div>
+      <div>
+        <h3 class="pub-title">AI Writers Have a Consistent Stylometric Footprint, but AI Editors Do Not</h3>
+        <p class="pub-authors"><span class="me">Zhengyang Shan</span>*, Yukyung Lee*, Sophie Hao <span style="color:var(--muted)">(* equal contribution)</span></p>
+        <p class="pub-venue">Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026</p>
 
-      <div class="pub-actions">
-        <a class="btn" href="https://arxiv.org/abs/2608.27855" target="_blank" rel="noreferrer">PDF</a>
-        <a class="btn" href="https://github.com/ZhengyangShan/GEN-stylometric-footprint" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
-        <a class="btn" href="https://huggingface.co/datasets/szyszy/GEN" target="_blank" rel="noreferrer">🤗 Dataset</a>
+        <div class="pub-actions">
+          <a class="btn" href="https://arxiv.org/abs/2608.27855" target="_blank" rel="noreferrer">PDF</a>
+          <a class="btn" href="https://github.com/ZhengyangShan/GEN-stylometric-footprint" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
+          <a class="btn" href="https://huggingface.co/datasets/szyszy/GEN" target="_blank" rel="noreferrer">🤗 Dataset</a>
+        </div>
+
+        <details>
+          <summary>
+            <div class="summary-row">
+              <span class="caret">▶</span>
+              <strong>Abstract</strong>
+            </div>
+          </summary>
+          <p class="abstract-text">
+            Text generated by large language models (LLMs) has been shown to be stylometrically distinct from human-written text. But LLMs are increasingly used not only to generate text but also to edit human writing, and it is unclear whether the two leave the same trace. We show that AI generation leaves a consistent “stylometric footprint”: a small subset of features, primarily entropy and lexical diversity, consistently separates AI-generated text from human writing across 8 LLMs and 5 domains, while the remaining features depend heavily on the domain and generator. AI editing, however, does not reproduce the same footprint. Relative to their human-written sources, AI-edited texts show only a small increase in lexical diversity and a decrease in entropy, rather than the joint increase that characterizes AI generation. Lexical density, which contributes little to generation, instead becomes the dominant editing-associated signal. Stylometric features therefore separate AI-edited text from AI-generated text but are substantially less effective at separating it from human-written text. Our results suggest that “AI text” is not a single phenomenon: generation and editing leave qualitatively different stylometric traces and should be studied separately.
+          </p>
+        </details>
       </div>
-
-      <details>
-        <summary>
-          <div class="summary-row">
-            <span class="caret">▶</span>
-            <strong>Abstract</strong>
-          </div>
-        </summary>
-        <p class="abstract-text">
-          Text generated by large language models (LLMs) has been shown to be stylometrically distinct from human-written text. But LLMs are increasingly used not only to generate text but also to edit human writing, and it is unclear whether the two leave the same trace. We show that AI generation leaves a consistent “stylometric footprint”: a small subset of features, primarily entropy and lexical diversity, consistently separates AI-generated text from human writing across 8 LLMs and 5 domains, while the remaining features depend heavily on the domain and generator. AI editing, however, does not reproduce the same footprint. Relative to their human-written sources, AI-edited texts show only a small increase in lexical diversity and a decrease in entropy, rather than the joint increase that characterizes AI generation. Lexical density, which contributes little to generation, instead becomes the dominant editing-associated signal. Stylometric features therefore separate AI-edited text from AI-generated text but are substantially less effective at separating it from human-written text. Our results suggest that “AI text” is not a single phenomenon: generation and editing leave qualitatively different stylometric traces and should be studied separately.
-        </p>
-      </details>
     </article>
 
     <!-- Paper 2: Mechanistic -->
-    <article class="pub lift">
-      <h3 class="pub-title">Measuring Mechanistic Independence: Can Bias Be Removed Without Erasing Demographics?</h3>
-      <p class="pub-authors"><span class="me">Zhengyang Shan</span>, Aaron Mueller</p>
-      <p class="pub-venue">European Chapter of the Association for Computational Linguistics (EACL), 2026</p>
+    <article class="pub">
+      <div class="pub-badge">EACL<span>2026</span></div>
+      <div>
+        <h3 class="pub-title">Measuring Mechanistic Independence: Can Bias Be Removed Without Erasing Demographics?</h3>
+        <p class="pub-authors"><span class="me">Zhengyang Shan</span>, Aaron Mueller</p>
+        <p class="pub-venue">European Chapter of the Association for Computational Linguistics (EACL), 2026</p>
 
-      <div class="pub-actions">
-        <a class="btn" href="https://arxiv.org/abs/2512.20796" target="_blank" rel="noreferrer">PDF</a>
-        <a class="btn" href="https://github.com/ZhengyangShan/mechanistic-independence" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        <div class="pub-actions">
+          <a class="btn" href="https://arxiv.org/abs/2512.20796" target="_blank" rel="noreferrer">PDF</a>
+          <a class="btn" href="https://github.com/ZhengyangShan/mechanistic-independence" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+
+        <details>
+          <summary>
+            <div class="summary-row">
+              <span class="caret">▶</span>
+              <strong>Abstract</strong>
+            </div>
+          </summary>
+          <p class="abstract-text">
+            We investigate how independent demographic bias mechanisms are from general demographic recognition in language models.
+            Using a multi-task evaluation setup where demographics are associated with names, professions, and education levels,
+            we measure whether models can be debiased while preserving demographic detection capabilities.
+            We compare attribution-based and correlation-based methods for locating bias features.
+            We find that targeted sparse autoencoder feature ablations in Gemma-2-9B reduce bias without degrading recognition performance:
+            attribution-based ablations mitigate race and gender profession stereotypes while preserving name recognition accuracy,
+            whereas correlation-based ablations are more effective for education bias.
+            Qualitative analysis further reveals that removing attribution features in education tasks induces “prior collapse”,
+            thus increasing overall bias. This highlights the need for dimension-specific interventions.
+            Overall, our results show that demographic bias arises from task-specific mechanisms rather than absolute demographic markers,
+            and that mechanistic inference-time interventions can enable surgical debiasing without compromising core model capabilities.
+          </p>
+        </details>
       </div>
-
-      <details>
-        <summary>
-          <div class="summary-row">
-            <span class="caret">▶</span>
-            <strong>Abstract</strong>
-          </div>
-        </summary>
-        <p class="abstract-text">
-          We investigate how independent demographic bias mechanisms are from general demographic recognition in language models.
-          Using a multi-task evaluation setup where demographics are associated with names, professions, and education levels,
-          we measure whether models can be debiased while preserving demographic detection capabilities.
-          We compare attribution-based and correlation-based methods for locating bias features.
-          We find that targeted sparse autoencoder feature ablations in Gemma-2-9B reduce bias without degrading recognition performance:
-          attribution-based ablations mitigate race and gender profession stereotypes while preserving name recognition accuracy,
-          whereas correlation-based ablations are more effective for education bias.
-          Qualitative analysis further reveals that removing attribution features in education tasks induces “prior collapse”,
-          thus increasing overall bias. This highlights the need for dimension-specific interventions.
-          Overall, our results show that demographic bias arises from task-specific mechanisms rather than absolute demographic markers,
-          and that mechanistic inference-time interventions can enable surgical debiasing without compromising core model capabilities.
-        </p>
-      </details>
     </article>
 
     <!-- Paper 3: GIFI -->
-    <article class="pub lift">
-      <h3 class="pub-title">Gender Inclusivity Fairness Index (GIFI): A Multilevel Framework for Evaluating Gender Diversity in Large Language Models</h3>
-      <p class="pub-authors"><span class="me">Zhengyang Shan</span>, Emily Diana, Jiawei Zhou</p>
-      <p class="pub-venue">Association for Computational Linguistics (ACL), 2025 <span style="color:var(--text)">✨Nominated for Best Paper Award</span></p>
+    <article class="pub">
+      <div class="pub-badge">ACL<span>2025</span></div>
+      <div>
+        <h3 class="pub-title">Gender Inclusivity Fairness Index (GIFI): A Multilevel Framework for Evaluating Gender Diversity in Large Language Models</h3>
+        <p class="pub-authors"><span class="me">Zhengyang Shan</span>, Emily Diana, Jiawei Zhou</p>
+        <p class="pub-venue">Association for Computational Linguistics (ACL), 2025 <span style="color:var(--text)">✨Nominated for Best Paper Award</span></p>
 
-      <div class="pub-actions">
-        <a class="btn" href="https://aclanthology.org/2025.acl-long.128/" target="_blank" rel="noreferrer">PDF</a>
-        <a class="btn" href="https://github.com/ZhengyangShan/GIFI" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
-        <a class="btn" href="https://huggingface.co/datasets/szyszy/GIFI-Gender-Bias-Pronoun-Benchmark" target="_blank" rel="noreferrer">🤗 Dataset</a>
+        <div class="pub-actions">
+          <a class="btn" href="https://aclanthology.org/2025.acl-long.128/" target="_blank" rel="noreferrer">PDF</a>
+          <a class="btn" href="https://github.com/ZhengyangShan/GIFI" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
+          <a class="btn" href="https://huggingface.co/datasets/szyszy/GIFI-Gender-Bias-Pronoun-Benchmark" target="_blank" rel="noreferrer">🤗 Dataset</a>
+        </div>
+
+        <details>
+          <summary>
+            <div class="summary-row">
+              <span class="caret">▶</span>
+              <strong>Abstract</strong>
+            </div>
+          </summary>
+          <p class="abstract-text">
+            We present a comprehensive evaluation of gender fairness in large language models (LLMs), focusing on their ability to handle both binary and non-binary genders.
+            While previous studies primarily focus on binary gender distinctions, we introduce the Gender Inclusivity Fairness Index (GIFI),
+            a novel and comprehensive metric that quantifies the diverse gender inclusivity of LLMs.
+            GIFI consists of a wide range of evaluations at different levels, from simply probing the model with respect to provided gender pronouns
+            to testing various aspects of model generation and cognitive behaviors under different gender assumptions, revealing biases associated with varying gender identifiers.
+            We conduct extensive evaluations with GIFI on 22 prominent open-source and proprietary LLMs of varying sizes and capabilities,
+            discovering significant variations in LLMs’ gender inclusivity.
+            Our study highlights the importance of improving LLMs’ inclusivity, providing a critical benchmark for future advancements in gender fairness in generative models.
+          </p>
+        </details>
       </div>
-
-      <details>
-        <summary>
-          <div class="summary-row">
-            <span class="caret">▶</span>
-            <strong>Abstract</strong>
-          </div>
-        </summary>
-        <p class="abstract-text">
-          We present a comprehensive evaluation of gender fairness in large language models (LLMs), focusing on their ability to handle both binary and non-binary genders.
-          While previous studies primarily focus on binary gender distinctions, we introduce the Gender Inclusivity Fairness Index (GIFI),
-          a novel and comprehensive metric that quantifies the diverse gender inclusivity of LLMs.
-          GIFI consists of a wide range of evaluations at different levels, from simply probing the model with respect to provided gender pronouns
-          to testing various aspects of model generation and cognitive behaviors under different gender assumptions, revealing biases associated with varying gender identifiers.
-          We conduct extensive evaluations with GIFI on 22 prominent open-source and proprietary LLMs of varying sizes and capabilities,
-          discovering significant variations in LLMs’ gender inclusivity.
-          Our study highlights the importance of improving LLMs’ inclusivity, providing a critical benchmark for future advancements in gender fairness in generative models.
-        </p>
-      </details>
     </article>
 
     <!-- Paper 4: Climate Change -->
-    <article class="pub lift">
-      <h3 class="pub-title">Insights into Climate Change Narratives: Emotional Alignment and Engagement Analysis on TikTok</h3>
-      <p class="pub-authors">Ge Gao, <span class="me">Zhengyang Shan</span>, James Crissman, Ekaterina Novozhilova, YuCheng Huang, Arti Ramanathan, Margrit Betke, Derry Wijaya</p>
-      <p class="pub-venue">Fourth Workshop on NLP for Positive Impact (NLP4PI), 2025
-        <a class="award" href="https://www.bu.edu/cs/2025/08/04/hariri-ai-and-emerging-media-research-team-s-tiktok-climate-change-narrative-study-wins-best-paper-at-acl-2025-for/" target="_blank" rel="noreferrer">🏆 Best Paper Award</a>
-      </p>
-
-      <div class="pub-actions">
-        <a class="btn" href="https://aclanthology.org/2025.nlp4pi-1.11.pdf" target="_blank" rel="noreferrer">PDF</a>
-      </div>
-
-      <details>
-        <summary>
-          <div class="summary-row">
-            <span class="caret">▶</span>
-            <strong>Abstract</strong>
-          </div>
-        </summary>
-        <p class="abstract-text">
-          TikTok has emerged as a key platform for discussing polarizing topics, including climate change.
-          Despite its growing influence, there is limited research exploring how content features shape emotional alignment between video
-          creators and audience comments, as well as their impact on user engagement.
-          Using a combination of pretrained and fine-tuned textual and visual models, we analyzed 7,110 TikTok videos related to climate change,
-          focusing on content features such as semantic clustering of video transcriptions, visual elements, tonal shifts, and detected emotions.
-          Our findings reveal that positive emotions and videos featuring factual content or vivid environmental visuals exhibit stronger emotional alignment.
-          Furthermore, emotional intensity and tonal coherence in video speech are significant predictors of higher engagement levels,
-          offering new insights into the dynamics of climate change communication on social media.
-          Our preference learning analysis reveals that comment emotions play a dominant role in predicting video shareability,
-          with both positive and negative emotional responses acting as key drivers of content diffusion.
-          We conclude that user engagement—particularly emotional discourse in comments—significantly shapes climate change content shareability.
+    <article class="pub">
+      <div class="pub-badge">NLP4PI<span>2025</span></div>
+      <div>
+        <h3 class="pub-title">Insights into Climate Change Narratives: Emotional Alignment and Engagement Analysis on TikTok</h3>
+        <p class="pub-authors">Ge Gao, <span class="me">Zhengyang Shan</span>, James Crissman, Ekaterina Novozhilova, YuCheng Huang, Arti Ramanathan, Margrit Betke, Derry Wijaya</p>
+        <p class="pub-venue">Fourth Workshop on NLP for Positive Impact (NLP4PI), 2025
+          <a class="award" href="https://www.bu.edu/cs/2025/08/04/hariri-ai-and-emerging-media-research-team-s-tiktok-climate-change-narrative-study-wins-best-paper-at-acl-2025-for/" target="_blank" rel="noreferrer">🏆 Best Paper Award</a>
         </p>
-      </details>
+
+        <div class="pub-actions">
+          <a class="btn" href="https://aclanthology.org/2025.nlp4pi-1.11.pdf" target="_blank" rel="noreferrer">PDF</a>
+        </div>
+
+        <details>
+          <summary>
+            <div class="summary-row">
+              <span class="caret">▶</span>
+              <strong>Abstract</strong>
+            </div>
+          </summary>
+          <p class="abstract-text">
+            TikTok has emerged as a key platform for discussing polarizing topics, including climate change.
+            Despite its growing influence, there is limited research exploring how content features shape emotional alignment between video
+            creators and audience comments, as well as their impact on user engagement.
+            Using a combination of pretrained and fine-tuned textual and visual models, we analyzed 7,110 TikTok videos related to climate change,
+            focusing on content features such as semantic clustering of video transcriptions, visual elements, tonal shifts, and detected emotions.
+            Our findings reveal that positive emotions and videos featuring factual content or vivid environmental visuals exhibit stronger emotional alignment.
+            Furthermore, emotional intensity and tonal coherence in video speech are significant predictors of higher engagement levels,
+            offering new insights into the dynamics of climate change communication on social media.
+            Our preference learning analysis reveals that comment emotions play a dominant role in predicting video shareability,
+            with both positive and negative emotional responses acting as key drivers of content diffusion.
+            We conclude that user engagement—particularly emotional discourse in comments—significantly shapes climate change content shareability.
+          </p>
+        </details>
+      </div>
     </article>
 
     <!-- Paper 5: Conformal geometry -->
-    <article class="pub lift">
-      <h3 class="pub-title">Nonuniqueness for a Fully Nonlinear, Degenerate Elliptic Boundary-Value Problem in Conformal Geometry</h3>
-      <p class="pub-authors"><span class="me">Zhengyang Shan</span></p>
-      <p class="pub-venue">Differential Geometry and its Applications, 2021</p>
+    <article class="pub">
+      <div class="pub-badge">DGA<span>2021</span></div>
+      <div>
+        <h3 class="pub-title">Nonuniqueness for a Fully Nonlinear, Degenerate Elliptic Boundary-Value Problem in Conformal Geometry</h3>
+        <p class="pub-authors"><span class="me">Zhengyang Shan</span></p>
+        <p class="pub-venue">Differential Geometry and its Applications, 2021</p>
 
-      <div class="pub-actions">
-        <a class="btn" href="https://www.sciencedirect.com/science/article/pii/S0926224520300978" target="_blank" rel="noreferrer">PDF</a>
+        <div class="pub-actions">
+          <a class="btn" href="https://www.sciencedirect.com/science/article/pii/S0926224520300978" target="_blank" rel="noreferrer">PDF</a>
+        </div>
+
+        <details>
+          <summary>
+            <div class="summary-row">
+              <span class="caret">▶</span>
+              <strong>Abstract</strong>
+            </div>
+          </summary>
+          <p class="abstract-text">
+            One way to generalize the boundary Yamabe problem posed by Escobar is to ask if a given metric on a compact manifold with boundary
+            can be conformally deformed to have vanishing σ_k-curvature in the interior and constant H_k-curvature on the boundary.
+            When restricting to the closure of the positive k-cone, this is a fully nonlinear degenerate elliptic boundary value problem
+            with fully nonlinear Robin-type boundary condition.
+            We prove nonuniqueness for the boundary-value problem σ_4-curvature equals zero and constant H_4-curvature by using bifurcation results
+            proven by Case, Moreira and Wang.
+            Our construction via products of sphere and hyperbolic space only works for a finite set of dimensions.
+          </p>
+        </details>
       </div>
-
-      <details>
-        <summary>
-          <div class="summary-row">
-            <span class="caret">▶</span>
-            <strong>Abstract</strong>
-          </div>
-        </summary>
-        <p class="abstract-text">
-          One way to generalize the boundary Yamabe problem posed by Escobar is to ask if a given metric on a compact manifold with boundary
-          can be conformally deformed to have vanishing σ_k-curvature in the interior and constant H_k-curvature on the boundary.
-          When restricting to the closure of the positive k-cone, this is a fully nonlinear degenerate elliptic boundary value problem
-          with fully nonlinear Robin-type boundary condition.
-          We prove nonuniqueness for the boundary-value problem σ_4-curvature equals zero and constant H_4-curvature by using bifurcation results
-          proven by Case, Moreira and Wang.
-          Our construction via products of sphere and hyperbolic space only works for a finite set of dimensions.
-        </p>
-      </details>
     </article>
 
   </div>
@@ -596,7 +612,7 @@
     <div class="h2">Benchmark Datasets</div>
 
     <div class="benchmark-grid">
-      <article class="benchmark-item lift">
+      <article class="benchmark-item">
         <h3 class="benchmark-title">ASPI: Ambiguous-State Prompt Injection Benchmark</h3>
         <div class="tags">
           <span class="tag">Prompt Injection</span>
@@ -616,7 +632,7 @@
         </div>
       </article>
 
-      <article class="benchmark-item lift">
+      <article class="benchmark-item">
         <h3 class="benchmark-title">Global-PIQA-Nonparallel: Multilingual Commonsense Reasoning Benchmark</h3>
         <div class="tags">
           <span class="tag">Multilingual</span>
@@ -643,7 +659,7 @@
   <div class="container">
     <div class="h2">Teaching Experience</div>
 
-    <div class="entry-card lift">
+    <div class="entry-card">
       <p class="entry-group">Boston University</p>
 
       <div class="entry">
@@ -676,7 +692,7 @@
   <div class="container">
     <div class="h2">Services</div>
 
-    <div class="entry-card lift">
+    <div class="entry-card">
       <div class="entry">
         <span class="when">Organizer</span>
         <div>
