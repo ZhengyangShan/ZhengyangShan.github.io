@@ -16,302 +16,10 @@
 <meta property="og:image" content="https://zhengyangshan.github.io/images/headshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Font Awesome icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-
-<!-- Modern web font -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- Favicon -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%91%3C/text%3E%3C/svg%3E">
-
-<style>
-  :root{
-    --bg:#ffffff; --text:#0f172a; --muted:#64748b;
-    --line:rgba(15,23,42,.09); --card:rgba(255,255,255,.93);
-    --chip: rgba(255,255,255,.72); --shadow:0 14px 36px rgba(15,23,42,.08);
-    --brand:#0b6fa4; --brand-dark:#085a86; --brand-soft:#eef7fc;
-    --accent1:#dbeefa; --accent2:#c3e3f4; --accent3:#a7d6ee;
-    --soft:#f8fafc;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0; scroll-behavior:smooth}
-  body{font-family:"Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--text); background:#ffffff; line-height:1.55}
-  body{
-    background-image:linear-gradient(180deg, #edf1f5 0%, #f6f8fa 34%, #ffffff 72%);
-    background-repeat:no-repeat; background-size:100% 1600px; background-color:#ffffff}
-  a{color:var(--brand); text-underline-offset:3px}
-  a:hover{color:var(--brand-dark)}
-
-  /* Header */
-  .site-header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.72);
-    backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
-  .header-inner{max-width:1200px;margin:0 auto; padding:0 20px; min-height:64px;
-    display:flex; align-items:center; justify-content:space-between}
-  .brand{font-weight:800; text-decoration:none; letter-spacing:.1px; color:var(--text)}
-  .nav a{margin-left:18px; text-decoration:none; color:var(--muted); font-size:14px; font-weight:650}
-  .nav a:hover{color:var(--brand)}
-  .nav-toggle{display:none; background:none; border:0; padding:8px; margin:-8px -8px -8px 0;
-    color:var(--text); font-size:20px; line-height:1; cursor:pointer}
-  @media (max-width:720px){
-    .header-inner{padding:0 20px}
-    .nav-toggle{display:inline-flex; align-items:center}
-    .nav{position:absolute; left:0; right:0; top:100%;
-      display:none; flex-direction:column; gap:0;
-      background:rgba(255,255,255,.96); backdrop-filter:blur(14px);
-      border-bottom:1px solid var(--line); padding:6px 20px 14px}
-    .nav[data-open="true"]{display:flex}
-    .nav a{margin-left:0; padding:11px 0; font-size:16px;
-      border-top:1px solid var(--line)}
-    .nav a:first-child{border-top:0}
-  }
-
-  /* Hero */
-  .hero{position:relative; overflow:hidden; display:flex; align-items:center;
-    min-height:clamp(640px, 76vh, 900px); padding:48px 0 64px}
-  .hero-content{position:relative; z-index:1; width:100%}
-  .waves{position:absolute; inset:0; z-index:-2;
-    background:#595c66 url("images/ocean.jpg") center center / cover no-repeat}
-  /* keeps the sky open at the top, deepens where the text sits */
-  .hero::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-    background:linear-gradient(180deg, rgba(6,10,16,.10) 0%, rgba(6,10,16,.17) 22%,
-      rgba(6,10,16,.36) 46%, rgba(6,10,16,.48) 72%, rgba(6,10,16,.44) 100%)}
-  /* water runs out into the page */
-
-  /* the intro now sits on the photograph, so it inverts */
-  .hero-content{text-shadow:0 1px 3px rgba(0,0,0,.45), 0 3px 18px rgba(0,0,0,.40)}
-  .hero .chip, .hero .icon-btn{text-shadow:none; backdrop-filter:blur(6px)}
-  .hero .name{color:#fff}
-  .hero .role{color:rgba(255,255,255,.90)}
-  .hero .org{color:rgba(255,255,255,.74)}
-  .hero .intro{color:rgba(255,255,255,.95)}
-  .hero .intro .strong{color:#a8dbf7}
-  .hero .h2{color:#fff}
-  .hero .chip{background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.28); color:#fff}
-  .hero .edu-line{border-bottom-color:rgba(255,255,255,.20)}
-  .hero .edu-text{color:rgba(255,255,255,.80)}
-  .hero .edu-text .school{color:#fff}
-  .hero .icon-btn{border-color:rgba(255,255,255,.36); background:rgba(255,255,255,.13); color:#fff}
-  .hero .icon-btn:hover{background:rgba(255,255,255,.24)}
-  .hero .avatar-wrap{border:3px solid rgba(255,255,255,.60)}
-  /* dissolve the photo into the page below it */
-  .hero-inner{display:grid; grid-template-columns:260px 1fr; gap:42px; align-items:start}
-  .profile-card, .intro-card{background:none; border:0; box-shadow:none; padding:0}
-  @media (max-width:980px){
-    .hero-inner{grid-template-columns:1fr}
-    /* The source photo is only 724px tall. Stretching it over a 1200px stacked
-       hero meant a ~4x upsample on a 2x screen. Keeping it to a band that the
-       portrait alone sits on brings that down to ~1.5x. */
-    .hero{--photo:540px; min-height:auto; padding:36px 0 0}
-    .waves{top:0; bottom:auto; height:var(--photo);
-      background-size:cover; background-position:26% center}
-    .hero::before{bottom:auto; height:var(--photo)}
-    .hero-inner{gap:0}
-    .profile-card{min-height:calc(var(--photo) - 36px)}
-    /* past the photo the page takes over, so the text flips back to dark */
-    .intro-card{padding-top:30px; text-shadow:none}
-    .hero .intro-card .intro, .hero .intro-card .h2,
-    .hero .intro-card .edu-text .school{color:var(--text)}
-    .hero .intro-card .edu-text{color:#334155}
-    .hero .intro-card .strong{color:var(--brand-dark)}
-    .hero .intro-card .chip{background:rgba(255,255,255,.72);
-      border-color:var(--line); color:var(--text)}
-    .hero .intro-card .edu-line{border-bottom-color:var(--line)}
-    .profile-card{text-align:center}
-    .profile-card .avatar-wrap{margin-left:auto; margin-right:auto}
-    .profile-card .name{text-align:center}
-    .profile-card .social{justify-content:center}
-    /* the stacked hero is far taller here, so the water has to open up sooner */
-    body{background-size:100% 2200px}
-  }
-
-  /* Cards */
-  .card{background:var(--card); border:1px solid var(--line); border-radius:28px;
-    box-shadow:var(--shadow); padding:24px}
-  .lift{transition:transform .25s cubic-bezier(.2,.6,.2,1), box-shadow .25s, border-color .25s}
-  .lift:hover{transform:translateY(-4px); box-shadow:0 18px 46px rgba(15,23,42,.12); border-color:rgba(11,111,164,.22)}
-
-  /* Avatar */
-  .avatar-wrap{width:200px; height:200px; border-radius:999px; overflow:hidden;
-    border:1px solid var(--line); margin:0 0 18px}
-  .avatar{width:100%; height:100%; object-fit:cover; transform:scale(1);
-    transition:transform .35s ease}
-  .avatar-wrap:hover .avatar{transform:scale(1.06)}
-
-  /* Text sizes */
-  .name{text-align:left; font-size:30px; line-height:1.1; margin:10px 0 6px; font-weight:800; letter-spacing:-.03em}
-  .role{margin:0; color:var(--muted); font-weight:700}
-  .org{margin:.25rem 0 0; color:var(--muted); font-size:15px}
-  .eyebrow{display:inline-flex; align-items:center; width:max-content; max-width:100%; padding:8px 12px;
-    border-radius:999px; background:rgba(236,253,245,.9); color:var(--brand-dark);
-    border:1px solid rgba(11,111,164,.18); font-size:13px; font-weight:800; letter-spacing:.02em; margin-bottom:14px}
-
-  /* Social icons */
-  .social{display:flex; gap:12px; margin-top:20px}
-  .icon-btn{display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px;
-    border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.55); box-shadow:none; font-size:20px; color:var(--text); text-decoration:none}
-  .icon-btn:hover{box-shadow:0 8px 18px rgba(15,23,42,.12); color:var(--brand); border-color:rgba(11,111,164,.24)}
-
-  .intro{font-size:19px; line-height:1.68; margin:0}
-  .intro .strong{font-weight:800; color:var(--brand-dark); text-decoration:none; border-bottom:1px solid rgba(11,111,164,.28)}
-  .muted{color:var(--muted); font-size:18px}
-
-  .h2{font-size:28px; font-weight:800; margin:0 0 14px; letter-spacing:-.025em}
-
-  /* Interests / Education titles */
-  #interests.h2, #education.h2{font-size:19px; margin-top:20px; margin-bottom:10px}
-
-  .chips{display:flex; flex-wrap:nowrap; gap:8px; padding:0; margin:0}
-  .chip{list-style:none; padding:7px 10px; border-radius:999px; background:rgba(255,255,255,.7);
-    border:1px solid var(--line); font-weight:700; font-size:13px; white-space:nowrap; color:#334155}
-  @media (max-width:720px){ .chips{flex-wrap:wrap;} }
-
-  .section{padding:42px 0}
-  .container{max-width:1200px; margin:0 auto; padding:0 20px}
-
-  /* Education lines */
-  .edu-line{display:flex; align-items:flex-start; gap:8px; padding:7px 0; border-bottom:1px dashed var(--line)}
-  .edu-line:last-child{border-bottom:none}
-  .edu-emoji{font-size:17px; line-height:1.3}
-  .edu-text{font-size:15px; color:#334155}
-  .edu-text .school{font-weight:650; color:var(--text)}
-
-  /* Benchmark datasets and news */
-  .benchmark-grid{display:grid; grid-template-columns:1fr; gap:14px; width:100%}
-  @media (max-width:860px){ .benchmark-grid{grid-template-columns:1fr} }
-  .benchmark-item{display:grid; grid-template-columns:104px 1fr; gap:20px;
-    padding:20px 0; align-items:start}
-  .benchmark-item + .benchmark-item{border-top:1px solid var(--line)}
-  @media (max-width:640px){ .benchmark-item{grid-template-columns:1fr; gap:8px} }
-  .benchmark-title{margin:0 0 8px; font-size:19px; line-height:1.3; letter-spacing:-.015em}
-  .benchmark-desc{margin:10px 0 0; color:#475569; font-size:15px}
-  .tags{display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 4px}
-  .tag{font-size:12px; font-weight:750; color:var(--brand-dark); background:var(--brand-soft); border:1px solid rgba(11,111,164,.15); border-radius:999px; padding:5px 8px}
-  .link-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
-
-  /* Shared panel + row rhythm: News, Teaching, Services */
-  .news-scroll, .entry-card{padding:0}
-
-  .news-scroll {
-    max-height: 190px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-
-  .news-item, .entry {
-    display: grid;
-    grid-template-columns: 140px 1fr;
-    gap: 16px;
-    padding: 14px 0;
-    align-items: start;
-  }
-
-  .news-item + .news-item,
-  .entry + .entry { border-top: 1px solid var(--line); }
-
-  .entry > .when { color: var(--muted); margin-top: 2px; }
-  .entry a { text-decoration: none; }
-  .entry a:hover { text-decoration: underline; }
-  .entry-lines > * + * { margin-top: 6px; }
-  .entry-note {
-    margin: 5px 0 0;
-    color: var(--muted);
-    font-size: 14.5px;
-    line-height: 1.5;
-  }
-  .entry-group {
-    margin: 0;
-    padding: 16px 0 0;
-    font-weight: 800;
-    font-size: 15px;
-  }
-  .entry-group + .entry { padding-top: 10px; }
-
-  @media (max-width: 560px) {
-    .news-item, .entry { grid-template-columns: 1fr; gap: 4px; }
-  }
-
-  .news-item time {
-    color: var(--muted);
-    white-space: nowrap;
-    margin-top: 2px;
-  }
-
-  .news-item > div {
-    margin-top: 0;
-  }
-
-  .news-title {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.3;
-    font-weight: 400;
-  }
-
-  .news-item p {
-    margin: 6px 0 0;
-  }
-
-  .center {
-    text-align: center;
-    margin-top: 10px;
-  }
-
-  /* Publications */
-  .pub{display:grid; grid-template-columns:104px 1fr; gap:20px; padding:20px 0; align-items:start}
-  .pub + .pub{border-top:1px solid var(--line)}
-  .pub-badge{display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:1px; background:var(--brand-soft); color:var(--brand-dark);
-    border:1px solid rgba(11,111,164,.14); border-radius:10px; padding:13px 6px;
-    font-weight:800; font-size:13.5px; line-height:1.2; text-align:center}
-  .pub-badge span{font-weight:650; font-size:12px; opacity:.72}
-  @media (max-width:640px){
-    .pub{grid-template-columns:1fr; gap:8px}
-    .pub-badge{flex-direction:row; gap:6px; width:fit-content; padding:5px 11px; font-size:12.5px}
-  }
-  .pub-title{font-weight:800; font-size:19px; line-height:1.3; letter-spacing:-.015em; margin:0 0 6px; color:var(--text)}
-  .pub-authors{margin:0 0 4px; color:#475569; font-size:15px; line-height:1.38}
-  .pub-venue{margin:0; color:var(--muted); font-size:14.5px; line-height:1.38; font-style:italic}
-  .pub-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:9px}
-  .btn{display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:999px;
-    border:1px solid rgba(11,111,164,.22); background:#fff; text-decoration:none; font-weight:750; font-size:13.5px; color:var(--brand-dark)}
-  .btn:hover{background:var(--brand-soft); border-color:rgba(11,111,164,.35); color:var(--brand-dark)}
-
-  details{margin-top:8px}
-  details summary{cursor:pointer; list-style:none}
-  details summary::-webkit-details-marker{display:none}
-  .summary-row{display:flex; align-items:center; gap:7px; color:var(--brand-dark); font-size:14px}
-  .summary-row .caret{transition:transform .25s}
-  details[open] .caret{transform:rotate(90deg)}
-  .abstract-text{margin-top:7px; color:#475569; font-size:15px; line-height:1.56}
-
-  .cards{display:block}
-  .card-plain{border:1px solid var(--line); border-radius:18px; padding:16px; background:rgba(255,255,255,.76)}
-  .list{margin:8px 0 0 18px}
-  .teaching a {text-decoration: none}
-
-  .me {
-    font-weight: 800;
-    color: var(--brand-dark);
-  }
-
-  .award {
-    font-weight: 800;
-    color: #d97706;
-    margin-left: 8px;
-    text-decoration:none;
-  }
-
-  .conf {
-    color: var(--muted);
-    font-style: italic;
-  }
-
-</style>
-</head>
-
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+<script src="waves.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -332,380 +40,445 @@
   "knowsAbout": ["LLM fairness", "interpretability", "model evaluation", "NLP", "AI"]
 }
 </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body>
+  <!-- Shared icons stay available offline, including when opening index.html directly. -->
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+      <path d="m3 6 9 7 9-7"/>
+    </symbol>
+    <symbol id="scholar" viewBox="0 0 24 24">
+      <path d="m1 9 11-5 11 5-11 5z" fill="currentColor" stroke-width="1.2"/>
+      <path d="M5 11v5q7 5 14 0v-5m3-1v6"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .6a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.09 11.09 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.24 2.78.12 3.07a4.47 4.47 0 0 1 1.19 3.12c0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.14v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .6Z"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.5 1h17A2.5 2.5 0 0 1 23 3.5v17a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 20.5v-17A2.5 2.5 0 0 1 3.5 1ZM4.3 9.3v10.4h3.3V9.3ZM6 4a1.9 1.9 0 1 0 0 3.8A1.9 1.9 0 1 0 6 4Zm3.8 5.3v10.4H13v-5.2c0-1.4.3-2.6 1.9-2.6s1.7 1.3 1.7 2.7v5.1h3.2v-5.8c0-2.8-.6-4.9-3.8-4.9-1.6 0-2.6.8-3.1 1.7V9.3Z"/>
+    </symbol>
+    <symbol id="twitter" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 2h6.3l5.3 7.2L19.8 2H22l-7.4 8.6L22.9 22h-6.3l-5.8-7.9L4 22H1.8l8-9.3Zm3.3 1.7L17.5 20.3h2.1L7.4 3.7Z"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </symbol>
+    <symbol id="paper" viewBox="0 0 24 24">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"/>
+    </symbol>
+    <symbol id="data" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5" rx="8.5" ry="3"/>
+      <path d="M3.5 5v14c0 4 17 4 17 0V5m-17 7c0 4 17 4 17 0"/>
+    </symbol>
+    <symbol id="award" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.5" r="6.5"/>
+      <path d="m8 14-1 8 5-3 5 3-1-8"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="sunset" viewBox="0 0 32 32">
+      <path d="M2 20h28M6 24h9m3 0h8M12 28h8M8 20a8 8 0 0 1 16 0M16 4v4m-8.5-1 2.1 3M2.6 13.4 6 15M24.5 7l-2.1 3m7 3.4L26 15"/>
+    </symbol>
+    <symbol id="cap" viewBox="0 0 32 32">
+      <path d="m1 12 15-7 15 7-15 7zM7 15v8q9 6 18 0v-8m4-2v9m-1 3 1-3 1 3"/>
+    </symbol>
+    <symbol id="signal" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="2.6" fill="currentColor"/>
+      <path d="M10.3 10.3a8 8 0 0 0 0 11.4m11.4 0a8 8 0 0 0 0-11.4M6.4 6.4a13.6 13.6 0 0 0 0 19.2m19.2 0a13.6 13.6 0 0 0 0-19.2"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 32 32">
+      <path d="M16 8Q10 4 2 6v19q8-2 14 2 6-4 14-2V6q-8-2-14 2v19M6 11q3-.6 6 1m-6 4q3-.6 6 1m8-5q3-1.6 6-1m-6 6q3-1.6 6-1"/>
+    </symbol>
+    <symbol id="layers" viewBox="0 0 32 32">
+      <path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/>
+    </symbol>
+    <symbol id="board" viewBox="0 0 32 32">
+      <path d="M2 5h28M4 5v17h24V5m-12 17v6m-6 0h12M9 16l5-5 4 4 5-5"/>
+    </symbol>
+    <symbol id="compass" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="13"/>
+      <path d="m23 9-4 10-10 4 4-10zM13 13l6 6"/>
+    </symbol>
+  </svg>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="#top">Zhengyang Shan</a>
-    <button class="nav-toggle" id="navToggle" type="button"
-            aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
-      <i class="fas fa-bars" aria-hidden="true"></i>
-    </button>
-    <nav class="nav" id="siteNav">
-      <a href="#news">News</a>
-      <a href="#publications">Selected Publications</a>
-      <a href="#benchmarks">Benchmark Datasets</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#services">Services</a>
-    </nav>
-  </div>
-</header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true">🐑</span>
+        Zhengyang Shan
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" hidden
+              aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="menu-bars" d="M3 6h18M3 12h18M3 18h18"/>
+          <path class="menu-close" d="m5 5 14 14M5 19 19 5"/>
+        </svg>
+      </button>
+      <nav id="siteNav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#benchmarks">Datasets</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#services">Service</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#sun"/></svg>
+      </button>
+    </div>
+  </header>
 
-<main class="hero">
-  <div class="waves" aria-hidden="true"></div>
-  <div class="container hero-content">
-    <div class="hero-inner">
-
-    <!-- LEFT -->
-      <section class="profile-card">
-      <div class="avatar-wrap">
-        <img class="avatar" src="images/headshot.jpg" alt="Zhengyang Shan headshot" />
+  <main id="main">
+    <section id="about" aria-labelledby="name">
+      <div class="hero">
+        <div class="ocean" aria-hidden="true">
+          <img src="images/ocean.jpg" width="2172" height="724" alt="" fetchpriority="high">
+          <canvas hidden></canvas>
+        </div>
+        <div class="sky">
+          <canvas class="night-sky" aria-hidden="true"></canvas>
+          <svg class="constellation" viewBox="0 0 144 96" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="m25 57-13-4 4-14 15-6 10-15 19 3 15-10 17 12 18-1 7 13 15 6-4 16-16 2-9-11-6 14 5 13-9 5-9-14-21 3-18-6-9 18-10-4 5-15zM25 57l6-24 14 30 15-42 3 48 29-46 5 39m6-14 7-26m7 13-10 3"/>
+            <g fill="currentColor" stroke="none">
+              <circle cx="25" cy="57" r="2"/><circle cx="12" cy="53" r="2"/><circle cx="16" cy="39" r="2.2"/>
+              <circle cx="31" cy="33" r="3"/><circle cx="41" cy="18" r="2"/><circle cx="60" cy="21" r="2.8"/>
+              <circle cx="75" cy="11" r="2.2"/><circle cx="92" cy="23" r="2.6"/><circle cx="110" cy="22" r="2"/>
+              <circle cx="117" cy="35" r="2.1"/><circle cx="132" cy="41" r="2"/><circle cx="128" cy="57" r="2.2"/>
+              <circle cx="112" cy="59" r="2"/><circle cx="103" cy="48" r="2.1"/><circle cx="97" cy="62" r="2.8"/>
+              <circle cx="102" cy="75" r="1.8"/><circle cx="93" cy="80" r="2.2"/><circle cx="84" cy="66" r="2"/>
+              <circle cx="63" cy="69" r="2.8"/><circle cx="45" cy="63" r="2"/><circle cx="36" cy="81" r="2.3"/>
+              <circle cx="26" cy="77" r="2"/><circle cx="31" cy="62" r="1.8"/><circle cx="122" cy="46" r="1.6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="container profile">
+          <div class="portrait">
+            <img src="images/headshot.jpg" width="1176" height="1568" alt="Zhengyang Shan" fetchpriority="high">
+          </div>
+          <div class="identity">
+            <h1 id="name">Zhengyang Shan</h1>
+            <p class="affiliation">PhD Candidate <span aria-hidden="true">·</span> Boston University</p>
+            <div class="social">
+              <a href="mailto:shanzy@bu.edu" title="Email" aria-label="Email">
+                <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+              </a>
+              <a href="https://scholar.google.com/citations?user=aeWAG5QAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>
+              </a>
+              <a href="https://github.com/ZhengyangShan" title="GitHub" aria-label="GitHub" target="_blank" rel="noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#github"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/zhengyang-shan-92b5381aa" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>
+              </a>
+              <a href="https://x.com/ZhengyangShan" title="X (Twitter)" aria-label="X (Twitter)" target="_blank" rel="noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#twitter"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <button class="wave-toggle" type="button" hidden aria-label="Pause waves" title="Pause waves">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="pause" d="M8 5v14m8-14v14" stroke-width="3"/>
+            <path class="play" d="M7 4v16l12-8Z" fill="currentColor"/>
+          </svg>
+        </button>
       </div>
-      <h1 class="name">Zhengyang Shan</h1>
-      <p class="role">PhD Candidate</p>
-      <p class="org">Boston University (CDS)</p>
 
-      <div class="social">
-        <a class="icon-btn" href="https://scholar.google.com/citations?user=aeWAG5QAAAAJ&hl=en" title="Google Scholar" aria-label="Google Scholar">
-          <i class="fas fa-graduation-cap"></i>
-        </a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/zhengyang-shan-92b5381aa" title="LinkedIn" aria-label="LinkedIn" target="_blank">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a class="icon-btn" href="mailto:shanzy@bu.edu" title="Email" aria-label="Email">
-          <i class="fas fa-envelope"></i>
-        </a>
-        <a class="icon-btn" href="https://github.com/ZhengyangShan" title="GitHub" aria-label="GitHub" target="_blank">
-          <i class="fab fa-github"></i>
-        </a>
-        <a class="icon-btn" href="https://x.com/ZhengyangShan" title="X (Twitter)" aria-label="X (Twitter)" target="_blank">
-          <i class="fab fa-x-twitter"></i>
-        </a>
+      <div class="container bio">
+        <div>
+          <h2><svg class="icon" aria-hidden="true"><use href="#sunset"/></svg>About Me</h2>
+          <p class="intro">
+            I am a PhD candidate in the <a href="https://www.bu.edu/cds/">Faculty of Computing &amp; Data Sciences</a>
+            at Boston University. My research focuses on LLM evaluation, interpretability, and AI safety.
+          </p>
+          <h3 id="interests">Research Interests</h3>
+          <ul class="interests" role="list">
+            <li>LLM Fairness &amp; Inclusivity</li>
+            <li>AI Safety</li>
+            <li>Interpretability</li>
+            <li>Evaluation</li>
+            <li>LLM Personalization</li>
+          </ul>
+        </div>
+        <div>
+          <h2 id="education"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>Education</h2>
+          <ul class="education" role="list">
+            <li>
+              <img class="bu" src="images/bu.png" alt="" width="32" height="34">
+              <div>
+                <h3>Boston University</h3>
+                <p>PhD in Computing &amp; Data Sciences</p>
+              </div>
+            </li>
+            <li>
+              <img src="images/um.png" alt="" width="30" height="30">
+              <div>
+                <h3>University of Michigan, Ann Arbor</h3>
+                <p>MSc in Quantitative Finance and Risk Management</p>
+              </div>
+            </li>
+            <li>
+              <img class="psu" src="images/psu.png" alt="" width="30" height="30">
+              <div>
+                <h3>The Pennsylvania State University</h3>
+                <p>BSc in Mathematics and Computational Statistics, minor in Computer Science</p>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- RIGHT -->
-      <section class="intro-card">
-      <p class="intro">
-        I am a PhD candidate in the
-        <a class="strong" href="https://www.bu.edu/cds/">Faculty of Computing &amp; Data Sciences</a>
-        at Boston University.
-        My research focuses on LLM evaluation, interpretability, and AI safety.
-      </p>
-
-      <h2 id="interests" class="h2">Interests</h2>
-      <ul class="chips" role="list">
-        <li class="chip">LLM Fairness & Inclusivity</li>
-        <li class="chip">AI Safety</li>
-        <li class="chip">Interpretability</li>
-        <li class="chip">Evaluation</li>
-        <li class="chip">LLM Personalization</li>
+    <section id="news" class="container section news">
+      <h2><svg class="icon" aria-hidden="true"><use href="#signal"/></svg>News</h2>
+      <ul class="timeline" role="list">
+        <li>
+          <time datetime="2026-10">Oct 2026</time>
+          <p>I will join the Center for AI Safety as a research intern this fall.</p>
+        </li>
+        <li>
+          <time datetime="2026-10">Oct 2026</time>
+          <p>Invited talk at <a href="https://sdaia.gov.sa/en/Sectors/Ncai/Pages/default.aspx" target="_blank" rel="noreferrer">NCAI</a>.</p>
+        </li>
+        <li>
+          <time datetime="2026-05">May 2026</time>
+          <p>I will join Scale AI as an ML research intern this summer.</p>
+        </li>
       </ul>
-
-      <h2 id="education" class="h2">Education</h2>
-
-      <div class="edu-line">
-        <div class="edu-emoji">🤯</div>
-        <div class="edu-text">
-          <span class="school">Boston University</span> —
-          <em>PhD in the Faculty of Computing and Data Sciences</em>
-        </div>
-      </div>
-
-      <div class="edu-line">
-        <div class="edu-emoji">🎓</div>
-        <div class="edu-text">
-          <span class="school">University of Michigan — Ann Arbor</span> —
-          <em>MSc in Quantitative Finance and Risk Management</em>
-        </div>
-      </div>
-
-      <div class="edu-line">
-        <div class="edu-emoji">🎓</div>
-        <div class="edu-text">
-          <span class="school">The Pennsylvania State University</span> —
-          <em>BSc in Mathematics and Computational Statistics, minor in Computer Science</em>
-        </div>
-      </div>
     </section>
 
-    </div>
-  </div>
-</main>
+    <section id="publications" class="container section">
+      <div class="section-heading">
+        <h2><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Selected Publications</h2>
+        <a class="scholar-link" href="https://scholar.google.com/citations?user=aeWAG5QAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">
+          Google Scholar <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+        </a>
+      </div>
 
-<!-- News -->
-<section id="news" class="section">
-  <div class="container">
-    <h2 class="h2">News</h2>
-
-    <div class="news-scroll">
-      <div class="news-item">
-        <time>Oct 2026</time>
+      <!-- Paper 1: Stylometric footprint -->
+      <article class="pub">
         <div>
-          <h3 class="news-title">I will join Center for AI Safety as a research intern this fall</h3>
-        </div>
-      </div>
+          <div class="venue">
+            <span><abbr title="Conference on Empirical Methods in Natural Language Processing">EMNLP</abbr> 2026</span>
+          </div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2608.27855" target="_blank" rel="noreferrer">AI Writers Have a Consistent Stylometric Footprint, but AI Editors Do Not<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p class="pub-authors"><span class="me">Zhengyang Shan</span>*, Yukyung Lee*, Sophie Hao <span class="note">(* equal contribution)</span></p>
 
-      <div class="news-item">
-        <time>Oct 2026</time>
+          <div class="paper-tools">
+            <div class="resources">
+              <a href="https://arxiv.org/abs/2608.27855" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg> Paper</a>
+              <a href="https://github.com/ZhengyangShan/GEN-stylometric-footprint" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+              <a href="https://huggingface.co/datasets/szyszy/GEN" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#data"/></svg> Dataset</a>
+            </div>
+            <details>
+              <summary>Abstract <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+              <p class="abstract-text">
+                Text generated by large language models (LLMs) has been shown to be stylometrically distinct from human-written text. But LLMs are increasingly used not only to generate text but also to edit human writing, and it is unclear whether the two leave the same trace. We show that AI generation leaves a consistent “stylometric footprint”: a small subset of features, primarily entropy and lexical diversity, consistently separates AI-generated text from human writing across 8 LLMs and 5 domains, while the remaining features depend heavily on the domain and generator. AI editing, however, does not reproduce the same footprint. Relative to their human-written sources, AI-edited texts show only a small increase in lexical diversity and a decrease in entropy, rather than the joint increase that characterizes AI generation. Lexical density, which contributes little to generation, instead becomes the dominant editing-associated signal. Stylometric features therefore separate AI-edited text from AI-generated text but are substantially less effective at separating it from human-written text. Our results suggest that “AI text” is not a single phenomenon: generation and editing leave qualitatively different stylometric traces and should be studied separately.
+              </p>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <!-- Paper 2: Mechanistic -->
+      <article class="pub">
         <div>
-          <h3 class="news-title">Invited talk at <a href="https://sdaia.gov.sa/en/Sectors/Ncai/Pages/default.aspx" target="_blank" rel="noreferrer">NCAI</a></h3>
-        </div>
-      </div>
+          <div class="venue">
+            <span><abbr title="European Chapter of the Association for Computational Linguistics">EACL</abbr> 2026</span>
+          </div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2512.20796" target="_blank" rel="noreferrer">Measuring Mechanistic Independence: Can Bias Be Removed Without Erasing Demographics?<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p class="pub-authors"><span class="me">Zhengyang Shan</span>, Aaron Mueller</p>
 
-      <div class="news-item">
-        <time>May 2026</time>
+          <div class="paper-tools">
+            <div class="resources">
+              <a href="https://arxiv.org/abs/2512.20796" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg> Paper</a>
+              <a href="https://github.com/ZhengyangShan/mechanistic-independence" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+            </div>
+            <details>
+              <summary>Abstract <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+              <p class="abstract-text">
+                We investigate how independent demographic bias mechanisms are from general demographic recognition in language models.
+                Using a multi-task evaluation setup where demographics are associated with names, professions, and education levels,
+                we measure whether models can be debiased while preserving demographic detection capabilities.
+                We compare attribution-based and correlation-based methods for locating bias features.
+                We find that targeted sparse autoencoder feature ablations in Gemma-2-9B reduce bias without degrading recognition performance:
+                attribution-based ablations mitigate race and gender profession stereotypes while preserving name recognition accuracy,
+                whereas correlation-based ablations are more effective for education bias.
+                Qualitative analysis further reveals that removing attribution features in education tasks induces “prior collapse”,
+                thus increasing overall bias. This highlights the need for dimension-specific interventions.
+                Overall, our results show that demographic bias arises from task-specific mechanisms rather than absolute demographic markers,
+                and that mechanistic inference-time interventions can enable surgical debiasing without compromising core model capabilities.
+              </p>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <!-- Paper 3: GIFI -->
+      <article class="pub">
         <div>
-          <h3 class="news-title">I will join Scale AI as an ML research intern this summer</h3>
-        </div>
-      </div>
-    </div>
+          <div class="venue">
+            <span><abbr title="Association for Computational Linguistics">ACL</abbr> 2025</span>
+            <span class="award"><svg class="icon" aria-hidden="true"><use href="#award"/></svg> Nominated for Best Paper Award</span>
+          </div>
+          <h3 class="pub-title"><a href="https://aclanthology.org/2025.acl-long.128/" target="_blank" rel="noreferrer">Gender Inclusivity Fairness Index (GIFI): A Multilevel Framework for Evaluating Gender Diversity in Large Language Models<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p class="pub-authors"><span class="me">Zhengyang Shan</span>, Emily Diana, Jiawei Zhou</p>
 
-  </div>
-</section>
-
-
-
-<!-- Publications -->
-<section id="publications" class="section">
-  <div class="container">
-    <h2 class="h2">Selected Publications</h2>
-
-    <!-- Paper 1: Stylometric footprint -->
-    <article class="pub">
-      <div class="pub-badge">EMNLP<span>2026</span></div>
-      <div>
-        <h3 class="pub-title">AI Writers Have a Consistent Stylometric Footprint, but AI Editors Do Not</h3>
-        <p class="pub-authors"><span class="me">Zhengyang Shan</span>*, Yukyung Lee*, Sophie Hao <span style="color:var(--muted)">(* equal contribution)</span></p>
-        <p class="pub-venue">Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026</p>
-
-        <div class="pub-actions">
-          <a class="btn" href="https://arxiv.org/abs/2608.27855" target="_blank" rel="noreferrer">PDF</a>
-          <a class="btn" href="https://github.com/ZhengyangShan/GEN-stylometric-footprint" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
-          <a class="btn" href="https://huggingface.co/datasets/szyszy/GEN" target="_blank" rel="noreferrer">🤗 Dataset</a>
-        </div>
-
-        <details>
-          <summary>
-            <div class="summary-row">
-              <span class="caret">▶</span>
-              <strong>Abstract</strong>
+          <div class="paper-tools">
+            <div class="resources">
+              <a href="https://aclanthology.org/2025.acl-long.128/" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg> Paper</a>
+              <a href="https://github.com/ZhengyangShan/GIFI" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+              <a href="https://huggingface.co/datasets/szyszy/GIFI-Gender-Bias-Pronoun-Benchmark" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#data"/></svg> Dataset</a>
             </div>
-          </summary>
-          <p class="abstract-text">
-            Text generated by large language models (LLMs) has been shown to be stylometrically distinct from human-written text. But LLMs are increasingly used not only to generate text but also to edit human writing, and it is unclear whether the two leave the same trace. We show that AI generation leaves a consistent “stylometric footprint”: a small subset of features, primarily entropy and lexical diversity, consistently separates AI-generated text from human writing across 8 LLMs and 5 domains, while the remaining features depend heavily on the domain and generator. AI editing, however, does not reproduce the same footprint. Relative to their human-written sources, AI-edited texts show only a small increase in lexical diversity and a decrease in entropy, rather than the joint increase that characterizes AI generation. Lexical density, which contributes little to generation, instead becomes the dominant editing-associated signal. Stylometric features therefore separate AI-edited text from AI-generated text but are substantially less effective at separating it from human-written text. Our results suggest that “AI text” is not a single phenomenon: generation and editing leave qualitatively different stylometric traces and should be studied separately.
-          </p>
-        </details>
-      </div>
-    </article>
-
-    <!-- Paper 2: Mechanistic -->
-    <article class="pub">
-      <div class="pub-badge">EACL<span>2026</span></div>
-      <div>
-        <h3 class="pub-title">Measuring Mechanistic Independence: Can Bias Be Removed Without Erasing Demographics?</h3>
-        <p class="pub-authors"><span class="me">Zhengyang Shan</span>, Aaron Mueller</p>
-        <p class="pub-venue">European Chapter of the Association for Computational Linguistics (EACL), 2026</p>
-
-        <div class="pub-actions">
-          <a class="btn" href="https://arxiv.org/abs/2512.20796" target="_blank" rel="noreferrer">PDF</a>
-          <a class="btn" href="https://github.com/ZhengyangShan/mechanistic-independence" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
+            <details>
+              <summary>Abstract <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+              <p class="abstract-text">
+                We present a comprehensive evaluation of gender fairness in large language models (LLMs), focusing on their ability to handle both binary and non-binary genders.
+                While previous studies primarily focus on binary gender distinctions, we introduce the Gender Inclusivity Fairness Index (GIFI),
+                a novel and comprehensive metric that quantifies the diverse gender inclusivity of LLMs.
+                GIFI consists of a wide range of evaluations at different levels, from simply probing the model with respect to provided gender pronouns
+                to testing various aspects of model generation and cognitive behaviors under different gender assumptions, revealing biases associated with varying gender identifiers.
+                We conduct extensive evaluations with GIFI on 22 prominent open-source and proprietary LLMs of varying sizes and capabilities,
+                discovering significant variations in LLMs’ gender inclusivity.
+                Our study highlights the importance of improving LLMs’ inclusivity, providing a critical benchmark for future advancements in gender fairness in generative models.
+              </p>
+            </details>
+          </div>
         </div>
+      </article>
 
-        <details>
-          <summary>
-            <div class="summary-row">
-              <span class="caret">▶</span>
-              <strong>Abstract</strong>
-            </div>
-          </summary>
-          <p class="abstract-text">
-            We investigate how independent demographic bias mechanisms are from general demographic recognition in language models.
-            Using a multi-task evaluation setup where demographics are associated with names, professions, and education levels,
-            we measure whether models can be debiased while preserving demographic detection capabilities.
-            We compare attribution-based and correlation-based methods for locating bias features.
-            We find that targeted sparse autoencoder feature ablations in Gemma-2-9B reduce bias without degrading recognition performance:
-            attribution-based ablations mitigate race and gender profession stereotypes while preserving name recognition accuracy,
-            whereas correlation-based ablations are more effective for education bias.
-            Qualitative analysis further reveals that removing attribution features in education tasks induces “prior collapse”,
-            thus increasing overall bias. This highlights the need for dimension-specific interventions.
-            Overall, our results show that demographic bias arises from task-specific mechanisms rather than absolute demographic markers,
-            and that mechanistic inference-time interventions can enable surgical debiasing without compromising core model capabilities.
-          </p>
-        </details>
-      </div>
-    </article>
-
-    <!-- Paper 3: GIFI -->
-    <article class="pub">
-      <div class="pub-badge">ACL<span>2025</span></div>
-      <div>
-        <h3 class="pub-title">Gender Inclusivity Fairness Index (GIFI): A Multilevel Framework for Evaluating Gender Diversity in Large Language Models</h3>
-        <p class="pub-authors"><span class="me">Zhengyang Shan</span>, Emily Diana, Jiawei Zhou</p>
-        <p class="pub-venue">Association for Computational Linguistics (ACL), 2025 <span style="color:var(--text)">✨Nominated for Best Paper Award</span></p>
-
-        <div class="pub-actions">
-          <a class="btn" href="https://aclanthology.org/2025.acl-long.128/" target="_blank" rel="noreferrer">PDF</a>
-          <a class="btn" href="https://github.com/ZhengyangShan/GIFI" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
-          <a class="btn" href="https://huggingface.co/datasets/szyszy/GIFI-Gender-Bias-Pronoun-Benchmark" target="_blank" rel="noreferrer">🤗 Dataset</a>
-        </div>
-
-        <details>
-          <summary>
-            <div class="summary-row">
-              <span class="caret">▶</span>
-              <strong>Abstract</strong>
-            </div>
-          </summary>
-          <p class="abstract-text">
-            We present a comprehensive evaluation of gender fairness in large language models (LLMs), focusing on their ability to handle both binary and non-binary genders.
-            While previous studies primarily focus on binary gender distinctions, we introduce the Gender Inclusivity Fairness Index (GIFI),
-            a novel and comprehensive metric that quantifies the diverse gender inclusivity of LLMs.
-            GIFI consists of a wide range of evaluations at different levels, from simply probing the model with respect to provided gender pronouns
-            to testing various aspects of model generation and cognitive behaviors under different gender assumptions, revealing biases associated with varying gender identifiers.
-            We conduct extensive evaluations with GIFI on 22 prominent open-source and proprietary LLMs of varying sizes and capabilities,
-            discovering significant variations in LLMs’ gender inclusivity.
-            Our study highlights the importance of improving LLMs’ inclusivity, providing a critical benchmark for future advancements in gender fairness in generative models.
-          </p>
-        </details>
-      </div>
-    </article>
-
-    <!-- Paper 4: Climate Change -->
-    <article class="pub">
-      <div class="pub-badge">NLP4PI<span>2025</span></div>
-      <div>
-        <h3 class="pub-title">Insights into Climate Change Narratives: Emotional Alignment and Engagement Analysis on TikTok</h3>
-        <p class="pub-authors">Ge Gao, <span class="me">Zhengyang Shan</span>, James Crissman, Ekaterina Novozhilova, YuCheng Huang, Arti Ramanathan, Margrit Betke, Derry Wijaya</p>
-        <p class="pub-venue">Fourth Workshop on NLP for Positive Impact (NLP4PI), 2025
-          <a class="award" href="https://www.bu.edu/cs/2025/08/04/hariri-ai-and-emerging-media-research-team-s-tiktok-climate-change-narrative-study-wins-best-paper-at-acl-2025-for/" target="_blank" rel="noreferrer">🏆 Best Paper Award</a>
-        </p>
-
-        <div class="pub-actions">
-          <a class="btn" href="https://aclanthology.org/2025.nlp4pi-1.11.pdf" target="_blank" rel="noreferrer">PDF</a>
-        </div>
-
-        <details>
-          <summary>
-            <div class="summary-row">
-              <span class="caret">▶</span>
-              <strong>Abstract</strong>
-            </div>
-          </summary>
-          <p class="abstract-text">
-            TikTok has emerged as a key platform for discussing polarizing topics, including climate change.
-            Despite its growing influence, there is limited research exploring how content features shape emotional alignment between video
-            creators and audience comments, as well as their impact on user engagement.
-            Using a combination of pretrained and fine-tuned textual and visual models, we analyzed 7,110 TikTok videos related to climate change,
-            focusing on content features such as semantic clustering of video transcriptions, visual elements, tonal shifts, and detected emotions.
-            Our findings reveal that positive emotions and videos featuring factual content or vivid environmental visuals exhibit stronger emotional alignment.
-            Furthermore, emotional intensity and tonal coherence in video speech are significant predictors of higher engagement levels,
-            offering new insights into the dynamics of climate change communication on social media.
-            Our preference learning analysis reveals that comment emotions play a dominant role in predicting video shareability,
-            with both positive and negative emotional responses acting as key drivers of content diffusion.
-            We conclude that user engagement—particularly emotional discourse in comments—significantly shapes climate change content shareability.
-          </p>
-        </details>
-      </div>
-    </article>
-
-    <!-- Paper 5: Conformal geometry -->
-    <article class="pub">
-      <div class="pub-badge">DGA<span>2021</span></div>
-      <div>
-        <h3 class="pub-title">Nonuniqueness for a Fully Nonlinear, Degenerate Elliptic Boundary-Value Problem in Conformal Geometry</h3>
-        <p class="pub-authors"><span class="me">Zhengyang Shan</span></p>
-        <p class="pub-venue">Differential Geometry and its Applications, 2021</p>
-
-        <div class="pub-actions">
-          <a class="btn" href="https://www.sciencedirect.com/science/article/pii/S0926224520300978" target="_blank" rel="noreferrer">PDF</a>
-        </div>
-
-        <details>
-          <summary>
-            <div class="summary-row">
-              <span class="caret">▶</span>
-              <strong>Abstract</strong>
-            </div>
-          </summary>
-          <p class="abstract-text">
-            One way to generalize the boundary Yamabe problem posed by Escobar is to ask if a given metric on a compact manifold with boundary
-            can be conformally deformed to have vanishing σ_k-curvature in the interior and constant H_k-curvature on the boundary.
-            When restricting to the closure of the positive k-cone, this is a fully nonlinear degenerate elliptic boundary value problem
-            with fully nonlinear Robin-type boundary condition.
-            We prove nonuniqueness for the boundary-value problem σ_4-curvature equals zero and constant H_4-curvature by using bifurcation results
-            proven by Case, Moreira and Wang.
-            Our construction via products of sphere and hyperbolic space only works for a finite set of dimensions.
-          </p>
-        </details>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- Benchmark Datasets -->
-<section id="benchmarks" class="section">
-  <div class="container">
-    <h2 class="h2">Benchmark Datasets</h2>
-
-    <div class="benchmark-grid">
-      <article class="benchmark-item">
-        <div class="pub-badge">NeurIPS (E&amp;D)<span>2026</span></div>
+      <!-- Paper 4: Climate Change -->
+      <article class="pub">
         <div>
-          <h3 class="benchmark-title">ASPI: Ambiguous-State Prompt Injection Benchmark</h3>
-          <div class="tags">
-            <span class="tag">Prompt Injection</span>
-            <span class="tag">LLM Agents</span>
-            <span class="tag">AI Safety</span>
+          <div class="venue">
+            <span><abbr title="Fourth Workshop on NLP for Positive Impact">NLP4PI</abbr> 2025</span>
+            <a class="award" href="https://www.bu.edu/cs/2025/08/04/hariri-ai-and-emerging-media-research-team-s-tiktok-climate-change-narrative-study-wins-best-paper-at-acl-2025-for/" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#award"/></svg> Best Paper Award</a>
+          </div>
+          <h3 class="pub-title"><a href="https://aclanthology.org/2025.nlp4pi-1.11.pdf" target="_blank" rel="noreferrer">Insights into Climate Change Narratives: Emotional Alignment and Engagement Analysis on TikTok<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p class="pub-authors">Ge Gao, <span class="me">Zhengyang Shan</span>, James Crissman, Ekaterina Novozhilova, YuCheng Huang, Arti Ramanathan, Margrit Betke, Derry Wijaya</p>
+
+          <div class="paper-tools">
+            <div class="resources">
+              <a href="https://aclanthology.org/2025.nlp4pi-1.11.pdf" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg> Paper</a>
+            </div>
+            <details>
+              <summary>Abstract <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+              <p class="abstract-text">
+                TikTok has emerged as a key platform for discussing polarizing topics, including climate change.
+                Despite its growing influence, there is limited research exploring how content features shape emotional alignment between video
+                creators and audience comments, as well as their impact on user engagement.
+                Using a combination of pretrained and fine-tuned textual and visual models, we analyzed 7,110 TikTok videos related to climate change,
+                focusing on content features such as semantic clustering of video transcriptions, visual elements, tonal shifts, and detected emotions.
+                Our findings reveal that positive emotions and videos featuring factual content or vivid environmental visuals exhibit stronger emotional alignment.
+                Furthermore, emotional intensity and tonal coherence in video speech are significant predictors of higher engagement levels,
+                offering new insights into the dynamics of climate change communication on social media.
+                Our preference learning analysis reveals that comment emotions play a dominant role in predicting video shareability,
+                with both positive and negative emotional responses acting as key drivers of content diffusion.
+                We conclude that user engagement—particularly emotional discourse in comments—significantly shapes climate change content shareability.
+              </p>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <!-- Paper 5: Conformal geometry -->
+      <article class="pub">
+        <div>
+          <div class="venue">
+            <span><abbr title="Differential Geometry and its Applications">DGA</abbr> 2021</span>
+          </div>
+          <h3 class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S0926224520300978" target="_blank" rel="noreferrer">Nonuniqueness for a Fully Nonlinear, Degenerate Elliptic Boundary-Value Problem in Conformal Geometry<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p class="pub-authors"><span class="me">Zhengyang Shan</span></p>
+
+          <div class="paper-tools">
+            <div class="resources">
+              <a href="https://www.sciencedirect.com/science/article/pii/S0926224520300978" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg> Paper</a>
+            </div>
+            <details>
+              <summary>Abstract <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+              <p class="abstract-text">
+                One way to generalize the boundary Yamabe problem posed by Escobar is to ask if a given metric on a compact manifold with boundary
+                can be conformally deformed to have vanishing σ_k-curvature in the interior and constant H_k-curvature on the boundary.
+                When restricting to the closure of the positive k-cone, this is a fully nonlinear degenerate elliptic boundary value problem
+                with fully nonlinear Robin-type boundary condition.
+                We prove nonuniqueness for the boundary-value problem σ_4-curvature equals zero and constant H_4-curvature by using bifurcation results
+                proven by Case, Moreira and Wang.
+                Our construction via products of sphere and hyperbolic space only works for a finite set of dimensions.
+              </p>
+            </details>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="benchmarks" class="container section">
+      <h2><svg class="icon" aria-hidden="true"><use href="#layers"/></svg>Benchmark Datasets</h2>
+
+      <article class="dataset">
+        <div>
+          <div class="venue">
+            <span>NeurIPS (E&amp;D) 2026</span>
+          </div>
+          <h3 class="pub-title"><a href="https://arxiv.org/pdf/2605.17324" target="_blank" rel="noreferrer">ASPI: Ambiguous-State Prompt Injection Benchmark<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <div class="topics">
+            <span>Prompt Injection</span>
+            <span>LLM Agents</span>
+            <span>AI Safety</span>
           </div>
           <p class="benchmark-desc">
             A benchmark of 728 task–attack scenarios for evaluating whether LLM agents become
             more vulnerable to prompt injection when they ask clarifying questions on ambiguous tasks.
             I contributed to this dataset as a co-first author.
           </p>
-          <div class="link-row">
-            <a class="btn" href="https://arxiv.org/pdf/2605.17324" target="_blank" rel="noreferrer"><i class="fas fa-file-lines"></i> Paper</a>
-            <a class="btn" href="https://github.com/scaleapi/aspi" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub</a>
-            <a class="btn" href="https://huggingface.co/datasets/ScaleAI/aspi" target="_blank" rel="noreferrer">🤗 Dataset</a>
-            <a class="btn" href="https://labs.scale.com/papers/aspi" target="_blank" rel="noreferrer"><i class="fas fa-globe"></i> Post</a>
+          <div class="resources">
+            <a href="https://arxiv.org/pdf/2605.17324" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg> Paper</a>
+            <a href="https://github.com/scaleapi/aspi" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+            <a href="https://huggingface.co/datasets/ScaleAI/aspi" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#data"/></svg> Dataset</a>
+            <a href="https://labs.scale.com/papers/aspi" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#external"/></svg> Post</a>
           </div>
         </div>
       </article>
 
-      <article class="benchmark-item">
-        <div class="pub-badge">NeurIPS (E&amp;D)<span>2026</span></div>
+      <article class="dataset">
         <div>
-          <h3 class="benchmark-title">Global-PIQA-Nonparallel: Multilingual Commonsense Reasoning Benchmark</h3>
-          <div class="tags">
-            <span class="tag">Multilingual</span>
-            <span class="tag">Commonsense Reasoning</span>
-            <span class="tag">Evaluation</span>
+          <div class="venue">
+            <span>NeurIPS (E&amp;D) 2026</span>
+          </div>
+          <h3 class="pub-title"><a href="https://arxiv.org/abs/2510.24081" target="_blank" rel="noreferrer">Global-PIQA-Nonparallel: Multilingual Commonsense Reasoning Benchmark<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <div class="topics">
+            <span>Multilingual</span>
+            <span>Commonsense Reasoning</span>
+            <span>Evaluation</span>
           </div>
           <p class="benchmark-desc">
             A large-scale multilingual benchmark for reasoning and commonsense evaluation.
           </p>
-          <div class="link-row">
-            <a class="btn" href="https://arxiv.org/abs/2510.24081" target="_blank" rel="noreferrer"><i class="fas fa-file-lines"></i> Paper</a>
-            <a class="btn" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel" target="_blank" rel="noreferrer">🤗 Dataset</a>
-            <a class="btn" href="https://x.com/mrl_workshop/status/1983562063612887093" target="_blank" rel="noreferrer"><i class="fab fa-x-twitter"></i> X</a>
-            <a class="btn" href="https://bsky.app/profile/mrl-workshop.bsky.social/post/3m4dsfodhcc23" target="_blank" rel="noreferrer"><i class="fab fa-bluesky"></i> Bluesky</a>
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2510.24081" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg> Paper</a>
+            <a href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#data"/></svg> Dataset</a>
+            <a href="https://x.com/mrl_workshop/status/1983562063612887093" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#twitter"/></svg> X</a>
+            <a href="https://bsky.app/profile/mrl-workshop.bsky.social/post/3m4dsfodhcc23" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#external"/></svg> Bluesky</a>
           </div>
         </div>
       </article>
-    </div>
+    </section>
 
-  </div>
-</section>
-
-<!-- Teaching -->
-<section id="teaching" class="section">
-  <div class="container">
-    <h2 class="h2">Teaching Experience</h2>
-
-    <div class="entry-card">
-      <p class="entry-group">Boston University</p>
+    <section id="teaching" class="container section">
+      <div class="section-heading">
+        <h2><svg class="icon" aria-hidden="true"><use href="#board"/></svg>Teaching Experience</h2>
+        <span>Boston University</span>
+      </div>
 
       <div class="entry">
         <span class="when">Summer 2025</span>
@@ -728,16 +501,11 @@
           <p class="entry-note">Participated in the development of the <a href="https://www.bu.edu/cds-faculty/culture-community/gaia-policy/" target="_blank" rel="noreferrer">Gaia Policy</a> on responsible AI and data ethics.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- Services -->
-<section id="services" class="section">
-  <div class="container">
-    <h2 class="h2">Services</h2>
+    <section id="services" class="container section">
+      <h2><svg class="icon" aria-hidden="true"><use href="#compass"/></svg>Academic Service</h2>
 
-    <div class="entry-card">
       <div class="entry">
         <span class="when">Organizer</span>
         <div>
@@ -752,45 +520,25 @@
           <div><a href="https://blackboxnlp.github.io/2026/" target="_blank" rel="noreferrer">EMNLP 2026 Workshop BlackboxNLP</a></div>
         </div>
       </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="copyright">
+        <span class="logo" aria-hidden="true">🐑</span>
+        © <span id="year">2026</span> Zhengyang Shan
+      </span>
+      <div class="footer-links">
+        <a href="https://github.com/ZhengyangShan" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/zhengyang-shan-92b5381aa" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:shanzy@bu.edu">Email</a>
+      </div>
+      <a class="back-top" href="#top">
+        Back to top
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>
+      </a>
     </div>
-  </div>
-</section>
-
-<footer class="section" style="border-top:1px solid var(--line);">
-  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-    <div>© <span id="year"></span> Zhengyang Shan</div>
-    <div style="display:flex;gap:12px;color:var(--muted)">
-      <a href="https://github.com/ZhengyangShan" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/zhengyang-shan-92b5381aa" target="_blank" rel="noreferrer">LinkedIn</a>
-      <a href="mailto:shanzy@bu.edu">Email</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
-<script>
-/* Small-screen menu: the nav collapses behind the hamburger. */
-(function () {
-  var btn = document.getElementById('navToggle'), nav = document.getElementById('siteNav');
-  if (!btn || !nav) return;
-  function set(open) {
-    nav.dataset.open = open ? 'true' : 'false';
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    btn.firstElementChild.className = open ? 'fas fa-xmark' : 'fas fa-bars';
-  }
-  btn.addEventListener('click', function () { set(nav.dataset.open !== 'true'); });
-  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-  // a resize past the breakpoint should not leave it stuck open
-  matchMedia('(min-width:721px)').addEventListener('change', function (e) { if (e.matches) set(false); });
-  set(false);
-})();
-</script>
-
-
+  </footer>
 </body>
 </html>
